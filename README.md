@@ -21,10 +21,38 @@ Python Browser Use engine inside the panel. See the
 [sidebar workflow](skills/browser-use-with-jev/references/sidebar.md) and
 [attribution](skills/browser-use-with-jev/THIRD_PARTY_NOTICES.md).
 
-**Status: early alpha.** Offline integration tests pass. The current-conversation
-bridge and sidebar backend have been exercised on a local browser form; broad
-site coverage and comparative performance benchmarks are still pending. Moving most
-routine decisions to Jev is the goal, not a measured claim about this release.
+**Status: early alpha.** Offline integration tests pass. The sidebar has completed
+46 predefined stages on five public websites (MDN, Python docs, Wikipedia,
+GitHub and Rust docs), with independent fresh verification. Four used native AX;
+Rust used the optional documented DOM locator adapter. These are staged task
+trials, not broad site coverage or comparative performance benchmarks. See the
+verification record for retained failures and session limits.
+The subsequent [five-task holdout](docs/holdout-verification.md) completed 0/5
+tasks, exposing environment, execution-coverage and observation-contract limits;
+the earlier development passes do not establish general site reliability.
+The [v2 fixes and evaluation](docs/site-suite-v2-verification.md) add explicit
+environment recovery, tab support and completion guards, with a versioned
+17-contract regression catalogue. Its five new tasks still completed 0/5;
+remaining contract/navigation limitations are recorded without replacing cases.
+The [automated suite and third holdout](docs/automated-suite-and-holdout-v3.md)
+provide checkpointed live batch execution and a 22-contract catalogue. The latest
+new tasks completed 1/5; environment and input-binding failures remain visible.
+
+The [five parallel real-site development rounds](docs/five-round-real-site-verification.md)
+then ran five unauthenticated workflows through five complete batches. Full-task
+passes were 1/5, 3/5, 3/5, 4/5 and 4/5; the last batch verified 26/30 stages.
+Fixes cover DOM availability inheritance, repeated input/submit controls and
+input-value observations. Separate focused verification after a completion-routing
+fix and a versioned Python contract correction passed Python v2 at 6/6 stages.
+That focused pass is not a new 5/5 full-suite result. All prior failures remain
+in the versioned ledger.
+
+These five current workflows are now available as `fiveRoundRegression` from
+[`examples/site-regression-catalog.mjs`](examples/site-regression-catalog.mjs).
+The catalogue contains 29 versioned contracts: the previous 22, these five, and
+two retained original Python/HN contracts marked for review and skipped by the
+default regression runner. Both runners preserve task-specific DOM capabilities;
+the ledger audit reconciles all 58 historical case results.
 
 See the [live bridge verification](docs/bridge-verification.md) for the tested
 workflow, observed results, and limits. The sidebar has its own
@@ -47,8 +75,8 @@ decisions to Jev, with the current Codex conversation available as the host.
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | The actual execution dependency here: browser sessions, tools, history, and agent loop |
 | [wy-coliney/jev-browser-use](https://github.com/wy-coliney/jev-browser-use) | Community Skill whose CUA helper is adapted into our bundled sidebar backend |
 
-The Python backend implements its own routing and current-conversation bridge
-on top of Browser Use. The sidebar adapts the community helper under its MIT
+The backends share a JavaScript projection and routing core; the Python backend
+keeps its current-conversation bridge on top of Browser Use. The sidebar adapts the community helper under its MIT
 license. Neither related project is an installed runtime dependency. This is
 not the official Ultrafast Skill; published speed claims for other projects are
 not benchmarks for this one.
@@ -67,9 +95,10 @@ Python Browser Use. Neither exposes your Codex login as an API.
 
 Use a local Codex desktop project with shell access. Install Git,
 [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.11+, and a
-Chrome/Chromium browser supported by Browser Use for standalone mode. Sidebar
-mode needs Codex Computer Use and Node.js 22+ for local tests/the optional API
-worker; it does not need the Python runtime installed to operate. These workflows
+Chrome/Chromium browser supported by Browser Use for standalone mode. Node.js 22+
+is required for the Python shared-core worker, local tests and the optional API
+worker. Sidebar mode needs Codex Computer Use with module imports; it does not
+need the Python runtime installed to operate. These workflows
 have been exercised on macOS; other platforms have not been verified end to end.
 
 Run in a terminal, or ask Codex to run these commands:
@@ -146,9 +175,30 @@ handoffs. For known non-secret text, Codex can pre-supply a value and the helper
 enters it after Jev selects the field. `runCompact` supports a fresh, host-defined
 verification in the same CUA call and avoids returning the full trace on every
 handoff. `runPlan` can advance through at most eight host-verified stages in one
-call. Complex widgets, uploads and extraction stay with Codex. It does not
-inherit Python Browser Use's tool registry, memory compression or hierarchical
-candidate router. Oversized candidate pools/context hand back to Codex.
+call. Complex widgets, uploads and unstructured extraction stay with Codex. It does not
+inherit Python Browser Use's tool registry or memory compression. The shared AX
+filter starts with focused operation/target
+choices and offers balanced/full context plus action/evidence paging. Jev can
+request more information; widening never lowers confidence or expands
+authorization. `filter:false` restores flat presentation. See the
+[filter options](skills/browser-use-with-jev/references/sidebar.md#layered-decision-filtering).
+
+Native dropdowns also support exact observed values with
+`{op:'select', option:'Boston'}`: Jev chooses the operation and the helper opens,
+selects and checks it within the current call. For goal tasks, a
+`reportProvider(state)` supplies every observed result as `{id, description,
+data}`; Jev selects one and `verify(fresh, {report, decision})` independently
+checks it in the same loop. Generic AX table extraction is provided by
+`sidebar-table.mjs`. Site-specific schemas belong in task recipes, such as
+[the flight demo](examples/flight-goal.mjs), while the runner contains no site
+routes or known answers. `runPlan(stages, {maxMs:20000})` shares a single budget
+through final verification. See the [workflow](skills/browser-use-with-jev/references/sidebar.md#continuous-goal-tasks)
+and [measured results](docs/sidebar-verification.md#continuous-goal-benchmark-2026-11-09).
+
+Both backends now use the same projection/routing implementation. Python defaults
+to the exhaustive `decision_profile="python-v1"`; `hybrid-v1` enables shared layered
+views. Python retains full upstream context in both profiles. See
+[shared-core implementation](docs/shared-core-implementation.md).
 
 The setup above can also be requested in plain language:
 
@@ -441,7 +491,7 @@ uv sync --locked
 uv run ruff check src tests examples scripts skills
 uv run ruff format --check src tests examples scripts skills
 uv run pytest -q
-node --test tests/sidebar.test.mjs tests/sidebar-worker.test.mjs
+node --test tests/*.test.mjs
 uv build
 ```
 

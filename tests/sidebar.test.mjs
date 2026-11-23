@@ -28,7 +28,7 @@ const task = { goal: 'Enable greeting and show it', allowedOrigins: ['https://ex
 function fakeTab(initial = state) {
   return { id: 'fixture-tab', state: initial, clicks: [], keys: [], marks: [], reads: 0,
     async getAXState() { this.reads++; return this.state; },
-    async click(index) { this.clicks.push(index); this.state += `\n${10 + this.clicks.length} text Result ${this.clicks.length}`; },
+    async click(index) { this.clicks.push(index); this.state += `\n${1000 + this.clicks.length} text Result ${this.clicks.length}`; },
     async setValue(index, value) { this.values ??= []; this.values.push([index, value]); this.state += `\n20 text Entered ${value}`; },
     async pressKey(key) { this.keys.push(key); },
     async scroll(...args) { this.scrollArgs = args; },
@@ -275,11 +275,11 @@ test('VERIFY remains a verification handoff even at low confidence', async () =>
   assert.equal(result.status, 'needs_verification'); assert.equal('success' in result, false);
 });
 
-test('oversized candidate pools and complete requests hand back without a network call', async () => {
+test('unfiltered oversized pools and oversized goals hand back without a network call', async () => {
   const bodies = fakeDecisions([]);
   const large = header + Array.from({ length: 253 }, (_, i) => `\n${i} button Item ${i}`).join('');
   const settings = await config();
-  const result = await createSession(fakeTab(large), settings).run(task);
+  const result = await createSession(fakeTab(large), settings).run({ ...task, filter: false });
   assert.equal(result.handoff, 'candidate_limit');
   const context = await createSession(fakeTab(), settings).run({ ...task, goal: 'x'.repeat(40001) });
   assert.equal(context.handoff, 'context_limit'); assert.equal(bodies.length, 0);
@@ -466,7 +466,8 @@ test('empty candidates explain exclusions while Jev can still choose VERIFY or H
   assert.equal(result.handoff, 'verify');
   assert.deepEqual(result.rounds[0].excluded.map(item => item.reason), ['unsupported_role', 'unsupported_role', 'ambiguous_target']);
   assert.equal(bodies.length, 1);
-  assert.deepEqual(Object.keys(bodies[0].questions.next.criteria), ['VERIFY', 'HOST', 'WAIT']);
+  assert.deepEqual(Object.keys(bodies[0].questions.next.criteria).filter(key => !/^[av]\d+$/.test(key)), ['VERIFY', 'HOST', 'WAIT']);
+  assert.match(bodies[0].questions.next.criteria.v0, /broader/);
   assert.equal(result.rounds[0].requestAttempted, true);
   assert.equal(result.sessionMetrics.executedActions, 0);
 });
@@ -548,7 +549,7 @@ test('blocked targets stay excluded across chunks until recorded host recovery',
   const tab = fakeTab(ctrip); tab.click = async index => { tab.clicks.push(index); };
   const bodies = fakeDecisions(['a0', 'HOST', 'a0']);
   const session = createSession(tab, await config());
-  const options = { ...task, policy: {}, controls: [ctripControls[0]], maxSteps: 1 };
+  const options = { ...task, policy: {}, filter: { autoFallback: false }, controls: [ctripControls[0]], maxSteps: 1 };
   assert.equal((await session.run(options)).handoff, 'no_progress');
   const blocked = await session.run(options);
   assert.equal(blocked.handoff, 'host');

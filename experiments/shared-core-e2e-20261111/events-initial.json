@@ -1,0 +1,59 @@
+{
+  "sc-e2e-side-1": {
+    "events": [
+      "PASS BETA-72 inspected exactly once"
+    ],
+    "armed": false
+  },
+  "sc-e2e-side-2": {
+    "events": [
+      "PASS K277"
+    ],
+    "armed": false
+  },
+  "sc-e2e-side-3": {
+    "events": [
+      "lookup",
+      "PASS unicode exact lookup"
+    ],
+    "armed": false
+  },
+  "sc-e2e-side-4": {
+    "events": [],
+    "armed": false
+  },
+  "sc-e2e-side-5": {
+    "events": [],
+    "armed": false
+  },
+  "sc-e2e-py-1": {
+    "events": [
+      "PASS BETA-72 inspected exactly once",
+      "PASS BETA-72 inspected exactly once"
+    ],
+    "armed": false
+  },
+  "sc-e2e-py-2": {
+    "events": [
+      "PASS K277"
+    ],
+    "armed": false
+  },
+  "sc-e2e-py-3": {
+    "events": [
+      "lookup",
+      "PASS unicode exact lookup"
+    ],
+    "armed": false
+  },
+  "sc-e2e-py-4": {
+    "events": [
+      "OLD-31 clicked"
+    ],
+    "armed": true
+  },
+  "sc-e2e-py-5": {
+    "events": [],
+    "armed": false
+  }
+}

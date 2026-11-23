@@ -1,0 +1,326 @@
+{
+  "date": "2026-11-10",
+  "backend": "codex-sidebar/dom-locators",
+  "provider": "typesafe",
+  "observed_model": "jev-1.14.0",
+  "minConfidence": 0.65,
+  "scope": "Local stateful fixture; real CUA DOM execution and configured Jev API; five task families, five domain parameterizations per round; not a real-site generalization benchmark.",
+  "rounds": [
+    {
+      "round": 1,
+      "initialPasses": 0,
+      "finalPasses": 2,
+      "cases": [
+        {
+          "id": "r1-case1-goalscope",
+          "status": "low_confidence",
+          "verifiedStages": 0,
+          "totalStages": 2,
+          "storageAccepted": false,
+          "fullPass": false,
+          "actions": 2,
+          "requests": 5,
+          "hostActions": 0
+        },
+        {
+          "id": "r1-case2-goalscope",
+          "status": "low_confidence",
+          "verifiedStages": 1,
+          "totalStages": 2,
+          "storageAccepted": false,
+          "fullPass": false,
+          "actions": 6,
+          "requests": 10,
+          "hostActions": 0
+        },
+        {
+          "id": "r1-case3-goalscope",
+          "status": "verified",
+          "verifiedStages": 2,
+          "totalStages": 2,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 8,
+          "requests": 12,
+          "hostActions": 0
+        },
+        {
+          "id": "r1-case4-goalscope",
+          "status": "host_required",
+          "verifiedStages": 1,
+          "totalStages": 2,
+          "storageAccepted": false,
+          "fullPass": false,
+          "actions": 6,
+          "requests": 10,
+          "hostActions": 0
+        },
+        {
+          "id": "r1-case5-goalscope",
+          "status": "verified",
+          "verifiedStages": 2,
+          "totalStages": 2,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 8,
+          "requests": 10,
+          "hostActions": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "initialPasses": 0,
+      "finalPasses": 5,
+      "cases": [
+        {
+          "id": "r2-case1-goalscope",
+          "status": "verified",
+          "verifiedStages": 3,
+          "totalStages": 3,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 10,
+          "requests": 13,
+          "hostActions": 0
+        },
+        {
+          "id": "r2-case2-goalscope",
+          "status": "verified",
+          "verifiedStages": 3,
+          "totalStages": 3,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 10,
+          "requests": 13,
+          "hostActions": 0
+        },
+        {
+          "id": "r2-case3-goalscope",
+          "status": "verified",
+          "verifiedStages": 3,
+          "totalStages": 3,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 10,
+          "requests": 13,
+          "hostActions": 0
+        },
+        {
+          "id": "r2-case4-goalscope",
+          "status": "verified",
+          "verifiedStages": 3,
+          "totalStages": 3,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 10,
+          "requests": 13,
+          "hostActions": 0
+        },
+        {
+          "id": "r2-case5-goalscope",
+          "status": "verified",
+          "verifiedStages": 3,
+          "totalStages": 3,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 10,
+          "requests": 13,
+          "hostActions": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "initialPasses": 0,
+      "finalPasses": 2,
+      "cases": [
+        {
+          "id": "r3-case1-goalscope",
+          "status": "low_confidence",
+          "verifiedStages": 0,
+          "totalStages": 2,
+          "storageAccepted": false,
+          "fullPass": false,
+          "actions": 1,
+          "requests": 4,
+          "hostActions": 0
+        },
+        {
+          "id": "r3-case2-goalscope",
+          "status": "verified",
+          "verifiedStages": 2,
+          "totalStages": 2,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 7,
+          "requests": 9,
+          "hostActions": 0
+        },
+        {
+          "id": "r3-case3-goalscope",
+          "status": "low_confidence",
+          "verifiedStages": 0,
+          "totalStages": 2,
+          "storageAccepted": false,
+          "fullPass": false,
+          "actions": 1,
+          "requests": 4,
+          "hostActions": 0
+        },
+        {
+          "id": "r3-case4-goalscope",
+          "status": "verified",
+          "verifiedStages": 2,
+          "totalStages": 2,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 7,
+          "requests": 9,
+          "hostActions": 0
+        },
+        {
+          "id": "r3-case5-goalscope",
+          "status": "low_confidence",
+          "verifiedStages": 0,
+          "totalStages": 2,
+          "storageAccepted": false,
+          "fullPass": false,
+          "actions": 3,
+          "requests": 6,
+          "hostActions": 0
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "initialPasses": 0,
+      "finalPasses": 4,
+      "cases": [
+        {
+          "id": "r4-case1-goalscope",
+          "status": "verified",
+          "verifiedStages": 3,
+          "totalStages": 3,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 11,
+          "requests": 15,
+          "hostActions": 0
+        },
+        {
+          "id": "r4-case2-goalscope",
+          "status": "low_confidence",
+          "verifiedStages": 0,
+          "totalStages": 3,
+          "storageAccepted": false,
+          "fullPass": false,
+          "actions": 2,
+          "requests": 5,
+          "hostActions": 0
+        },
+        {
+          "id": "r4-case3-goalscope",
+          "status": "verified",
+          "verifiedStages": 3,
+          "totalStages": 3,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 11,
+          "requests": 14,
+          "hostActions": 0
+        },
+        {
+          "id": "r4-case4-goalscope",
+          "status": "verified",
+          "verifiedStages": 3,
+          "totalStages": 3,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 11,
+          "requests": 16,
+          "hostActions": 0
+        },
+        {
+          "id": "r4-case5-goalscope",
+          "status": "verified",
+          "verifiedStages": 3,
+          "totalStages": 3,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 11,
+          "requests": 14,
+          "hostActions": 0
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "initialPasses": 0,
+      "finalPasses": 5,
+      "cases": [
+        {
+          "id": "r5-case1-goalscope",
+          "status": "verified",
+          "verifiedStages": 2,
+          "totalStages": 2,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 9,
+          "requests": 11,
+          "hostActions": 0
+        },
+        {
+          "id": "r5-case2-goalscope",
+          "status": "verified",
+          "verifiedStages": 2,
+          "totalStages": 2,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 9,
+          "requests": 11,
+          "hostActions": 0
+        },
+        {
+          "id": "r5-case3-goalscope",
+          "status": "verified",
+          "verifiedStages": 2,
+          "totalStages": 2,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 9,
+          "requests": 11,
+          "hostActions": 0
+        },
+        {
+          "id": "r5-case4-goalscope",
+          "status": "verified",
+          "verifiedStages": 2,
+          "totalStages": 2,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 9,
+          "requests": 11,
+          "hostActions": 0
+        },
+        {
+          "id": "r5-case5-goalscope",
+          "status": "verified",
+          "verifiedStages": 2,
+          "totalStages": 2,
+          "storageAccepted": true,
+          "fullPass": true,
+          "actions": 9,
+          "requests": 11,
+          "hostActions": 0
+        }
+      ]
+    }
+  ],
+  "totalPasses": 18,
+  "totalTasks": 25,
+  "allBatches": 19,
+  "allExecutions": 95,
+  "allTaskRequests": 863,
+  "allExecutedActions": 572
+}

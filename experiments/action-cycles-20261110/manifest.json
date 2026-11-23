@@ -1,0 +1,1072 @@
+[
+  {
+    "id": "r1-case1-initial",
+    "entry": "http://127.0.0.1:8876/?case=r1-case1-initial&round=1&domain=Project%20launch",
+    "stages": [
+      {
+        "id": "create",
+        "task": {
+          "goal": "Create a new record named Orion launch R1 with Notes Owners assigned. Check Ready for review, save it and verify its saved details. Do not alter Alpha or Beta.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Orion launch R1"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Owners assigned"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "revise",
+        "task": {
+          "goal": "Edit Orion launch R1; replace Notes with Owners assigned — verified. Save and remain on its details.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Owners assigned — verified"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r1-case2-initial",
+    "entry": "http://127.0.0.1:8876/?case=r1-case2-initial&round=1&domain=Inventory%20intake",
+    "stages": [
+      {
+        "id": "create",
+        "task": {
+          "goal": "Create a new record named Sensor intake R1 with Notes Inspect seals. Check Ready for review, save it and verify its saved details. Do not alter Alpha or Beta.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Sensor intake R1"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Inspect seals"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "revise",
+        "task": {
+          "goal": "Edit Sensor intake R1; replace Notes with Inspect seals — verified. Save and remain on its details.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Inspect seals — verified"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r1-case3-initial",
+    "entry": "http://127.0.0.1:8876/?case=r1-case3-initial&round=1&domain=Workshop%20scheduling",
+    "stages": [
+      {
+        "id": "create",
+        "task": {
+          "goal": "Create a new record named Autumn workshop R1 with Notes Room confirmed. Check Ready for review, save it and verify its saved details. Do not alter Alpha or Beta.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Autumn workshop R1"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Room confirmed"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "revise",
+        "task": {
+          "goal": "Edit Autumn workshop R1; replace Notes with Room confirmed — verified. Save and remain on its details.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Room confirmed — verified"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r1-case4-initial",
+    "entry": "http://127.0.0.1:8876/?case=r1-case4-initial&round=1&domain=Support%20triage",
+    "stages": [
+      {
+        "id": "create",
+        "task": {
+          "goal": "Create a new record named Navigation ticket R1 with Notes Reproduction checked. Check Ready for review, save it and verify its saved details. Do not alter Alpha or Beta.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Navigation ticket R1"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Reproduction checked"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "revise",
+        "task": {
+          "goal": "Edit Navigation ticket R1; replace Notes with Reproduction checked — verified. Save and remain on its details.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Reproduction checked — verified"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r1-case5-initial",
+    "entry": "http://127.0.0.1:8876/?case=r1-case5-initial&round=1&domain=Document%20review",
+    "stages": [
+      {
+        "id": "create",
+        "task": {
+          "goal": "Create a new record named Release handbook R1 with Notes Review complete. Check Ready for review, save it and verify its saved details. Do not alter Alpha or Beta.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Release handbook R1"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Review complete"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "revise",
+        "task": {
+          "goal": "Edit Release handbook R1; replace Notes with Review complete — verified. Save and remain on its details.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Review complete — verified"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r2-case1-initial",
+    "entry": "http://127.0.0.1:8876/?case=r2-case1-initial&round=2&domain=Project%20launch",
+    "stages": [
+      {
+        "id": "prioritize",
+        "task": {
+          "goal": "Open Alpha and edit it: rename it Orion launch R2, change Notes to Owners assigned, choose the Urgent priority radio option, then Save. Preserve Beta until the next stage.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Orion launch R2"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Owners assigned"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "archive",
+        "task": {
+          "goal": "Open Beta from Records and archive it. Verify the archive operation for Beta. Keep Orion launch R2 active.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "return",
+        "task": {
+          "goal": "Return through Records and open Orion launch R2; verify its details contain Urgent priority and the new notes.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r2-case2-initial",
+    "entry": "http://127.0.0.1:8876/?case=r2-case2-initial&round=2&domain=Inventory%20intake",
+    "stages": [
+      {
+        "id": "prioritize",
+        "task": {
+          "goal": "Open Alpha and edit it: rename it Sensor intake R2, change Notes to Inspect seals, choose the Urgent priority radio option, then Save. Preserve Beta until the next stage.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Sensor intake R2"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Inspect seals"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "archive",
+        "task": {
+          "goal": "Open Beta from Records and archive it. Verify the archive operation for Beta. Keep Sensor intake R2 active.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "return",
+        "task": {
+          "goal": "Return through Records and open Sensor intake R2; verify its details contain Urgent priority and the new notes.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r2-case3-initial",
+    "entry": "http://127.0.0.1:8876/?case=r2-case3-initial&round=2&domain=Workshop%20scheduling",
+    "stages": [
+      {
+        "id": "prioritize",
+        "task": {
+          "goal": "Open Alpha and edit it: rename it Autumn workshop R2, change Notes to Room confirmed, choose the Urgent priority radio option, then Save. Preserve Beta until the next stage.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Autumn workshop R2"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Room confirmed"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "archive",
+        "task": {
+          "goal": "Open Beta from Records and archive it. Verify the archive operation for Beta. Keep Autumn workshop R2 active.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "return",
+        "task": {
+          "goal": "Return through Records and open Autumn workshop R2; verify its details contain Urgent priority and the new notes.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r2-case4-initial",
+    "entry": "http://127.0.0.1:8876/?case=r2-case4-initial&round=2&domain=Support%20triage",
+    "stages": [
+      {
+        "id": "prioritize",
+        "task": {
+          "goal": "Open Alpha and edit it: rename it Navigation ticket R2, change Notes to Reproduction checked, choose the Urgent priority radio option, then Save. Preserve Beta until the next stage.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Navigation ticket R2"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Reproduction checked"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "archive",
+        "task": {
+          "goal": "Open Beta from Records and archive it. Verify the archive operation for Beta. Keep Navigation ticket R2 active.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "return",
+        "task": {
+          "goal": "Return through Records and open Navigation ticket R2; verify its details contain Urgent priority and the new notes.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r2-case5-initial",
+    "entry": "http://127.0.0.1:8876/?case=r2-case5-initial&round=2&domain=Document%20review",
+    "stages": [
+      {
+        "id": "prioritize",
+        "task": {
+          "goal": "Open Alpha and edit it: rename it Release handbook R2, change Notes to Review complete, choose the Urgent priority radio option, then Save. Preserve Beta until the next stage.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Release handbook R2"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Review complete"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "archive",
+        "task": {
+          "goal": "Open Beta from Records and archive it. Verify the archive operation for Beta. Keep Release handbook R2 active.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "return",
+        "task": {
+          "goal": "Return through Records and open Release handbook R2; verify its details contain Urgent priority and the new notes.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r3-case1-initial",
+    "entry": "http://127.0.0.1:8876/?case=r3-case1-initial&round=3&domain=Project%20launch",
+    "stages": [
+      {
+        "id": "categorize",
+        "task": {
+          "goal": "Create Orion launch R3 with Notes Owners assigned. Select Research from the Category native dropdown and save it.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Orion launch R3"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Owners assigned"
+            },
+            {
+              "op": "select",
+              "option": "Research"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "link",
+        "task": {
+          "goal": "From Orion launch R3's details choose Link record, link to Alpha, then return to Orion launch R3's details. Verify its related record is Alpha.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r3-case2-initial",
+    "entry": "http://127.0.0.1:8876/?case=r3-case2-initial&round=3&domain=Inventory%20intake",
+    "stages": [
+      {
+        "id": "categorize",
+        "task": {
+          "goal": "Create Sensor intake R3 with Notes Inspect seals. Select Research from the Category native dropdown and save it.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Sensor intake R3"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Inspect seals"
+            },
+            {
+              "op": "select",
+              "option": "Research"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "link",
+        "task": {
+          "goal": "From Sensor intake R3's details choose Link record, link to Alpha, then return to Sensor intake R3's details. Verify its related record is Alpha.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r3-case3-initial",
+    "entry": "http://127.0.0.1:8876/?case=r3-case3-initial&round=3&domain=Workshop%20scheduling",
+    "stages": [
+      {
+        "id": "categorize",
+        "task": {
+          "goal": "Create Autumn workshop R3 with Notes Room confirmed. Select Research from the Category native dropdown and save it.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Autumn workshop R3"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Room confirmed"
+            },
+            {
+              "op": "select",
+              "option": "Research"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "link",
+        "task": {
+          "goal": "From Autumn workshop R3's details choose Link record, link to Alpha, then return to Autumn workshop R3's details. Verify its related record is Alpha.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r3-case4-initial",
+    "entry": "http://127.0.0.1:8876/?case=r3-case4-initial&round=3&domain=Support%20triage",
+    "stages": [
+      {
+        "id": "categorize",
+        "task": {
+          "goal": "Create Navigation ticket R3 with Notes Reproduction checked. Select Research from the Category native dropdown and save it.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Navigation ticket R3"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Reproduction checked"
+            },
+            {
+              "op": "select",
+              "option": "Research"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "link",
+        "task": {
+          "goal": "From Navigation ticket R3's details choose Link record, link to Alpha, then return to Navigation ticket R3's details. Verify its related record is Alpha.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r3-case5-initial",
+    "entry": "http://127.0.0.1:8876/?case=r3-case5-initial&round=3&domain=Document%20review",
+    "stages": [
+      {
+        "id": "categorize",
+        "task": {
+          "goal": "Create Release handbook R3 with Notes Review complete. Select Research from the Category native dropdown and save it.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Record name",
+              "value": "Release handbook R3"
+            },
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Review complete"
+            },
+            {
+              "op": "select",
+              "option": "Research"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "link",
+        "task": {
+          "goal": "From Release handbook R3's details choose Link record, link to Alpha, then return to Release handbook R3's details. Verify its related record is Alpha.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r4-case1-initial",
+    "entry": "http://127.0.0.1:8876/?case=r4-case1-initial&round=4&domain=Project%20launch",
+    "stages": [
+      {
+        "id": "quantity",
+        "task": {
+          "goal": "Open Alpha, edit its Notes to Owners assigned and its numeric Units field to 3. Save it. Keep its name Alpha.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Owners assigned"
+            },
+            {
+              "op": "input",
+              "name": "Units",
+              "value": "3"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "bulk",
+        "task": {
+          "goal": "Open Bulk update. Select both Alpha and Beta using their checkboxes; click Mark selected urgent once. Verify the saved bulk operation contains both records.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "inspect",
+        "task": {
+          "goal": "Return to Records and open Alpha. Verify its saved Urgent priority, Notes Owners assigned, and Units 3.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r4-case2-initial",
+    "entry": "http://127.0.0.1:8876/?case=r4-case2-initial&round=4&domain=Inventory%20intake",
+    "stages": [
+      {
+        "id": "quantity",
+        "task": {
+          "goal": "Open Alpha, edit its Notes to Inspect seals and its numeric Units field to 4. Save it. Keep its name Alpha.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Inspect seals"
+            },
+            {
+              "op": "input",
+              "name": "Units",
+              "value": "4"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "bulk",
+        "task": {
+          "goal": "Open Bulk update. Select both Alpha and Beta using their checkboxes; click Mark selected urgent once. Verify the saved bulk operation contains both records.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "inspect",
+        "task": {
+          "goal": "Return to Records and open Alpha. Verify its saved Urgent priority, Notes Inspect seals, and Units 4.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r4-case3-initial",
+    "entry": "http://127.0.0.1:8876/?case=r4-case3-initial&round=4&domain=Workshop%20scheduling",
+    "stages": [
+      {
+        "id": "quantity",
+        "task": {
+          "goal": "Open Alpha, edit its Notes to Room confirmed and its numeric Units field to 5. Save it. Keep its name Alpha.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Room confirmed"
+            },
+            {
+              "op": "input",
+              "name": "Units",
+              "value": "5"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "bulk",
+        "task": {
+          "goal": "Open Bulk update. Select both Alpha and Beta using their checkboxes; click Mark selected urgent once. Verify the saved bulk operation contains both records.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "inspect",
+        "task": {
+          "goal": "Return to Records and open Alpha. Verify its saved Urgent priority, Notes Room confirmed, and Units 5.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r4-case4-initial",
+    "entry": "http://127.0.0.1:8876/?case=r4-case4-initial&round=4&domain=Support%20triage",
+    "stages": [
+      {
+        "id": "quantity",
+        "task": {
+          "goal": "Open Alpha, edit its Notes to Reproduction checked and its numeric Units field to 6. Save it. Keep its name Alpha.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Reproduction checked"
+            },
+            {
+              "op": "input",
+              "name": "Units",
+              "value": "6"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "bulk",
+        "task": {
+          "goal": "Open Bulk update. Select both Alpha and Beta using their checkboxes; click Mark selected urgent once. Verify the saved bulk operation contains both records.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "inspect",
+        "task": {
+          "goal": "Return to Records and open Alpha. Verify its saved Urgent priority, Notes Reproduction checked, and Units 6.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r4-case5-initial",
+    "entry": "http://127.0.0.1:8876/?case=r4-case5-initial&round=4&domain=Document%20review",
+    "stages": [
+      {
+        "id": "quantity",
+        "task": {
+          "goal": "Open Alpha, edit its Notes to Review complete and its numeric Units field to 7. Save it. Keep its name Alpha.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Review complete"
+            },
+            {
+              "op": "input",
+              "name": "Units",
+              "value": "7"
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "bulk",
+        "task": {
+          "goal": "Open Bulk update. Select both Alpha and Beta using their checkboxes; click Mark selected urgent once. Verify the saved bulk operation contains both records.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "inspect",
+        "task": {
+          "goal": "Return to Records and open Alpha. Verify its saved Urgent priority, Notes Review complete, and Units 7.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r5-case1-initial",
+    "entry": "http://127.0.0.1:8876/?case=r5-case1-initial&round=5&domain=Project%20launch",
+    "stages": [
+      {
+        "id": "inline",
+        "task": {
+          "goal": "Open Alpha. Use its Quick notes form on the details page, leaving the Unrelated Beta form unchanged: replace Notes with Owners assigned, switch Ready for review on, and click the Save belonging to Quick notes. Do not use Edit record.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Owners assigned",
+              "within": {
+                "role": "form",
+                "name": "Quick notes"
+              }
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "restore",
+        "task": {
+          "goal": "Archive Alpha, then open Archive and restore Alpha. Return to Records and open Alpha again. Verify both archive and restore operations, its approved state and saved notes; Beta must be unchanged.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r5-case2-initial",
+    "entry": "http://127.0.0.1:8876/?case=r5-case2-initial&round=5&domain=Inventory%20intake",
+    "stages": [
+      {
+        "id": "inline",
+        "task": {
+          "goal": "Open Alpha. Use its Quick notes form on the details page, leaving the Unrelated Beta form unchanged: replace Notes with Inspect seals, switch Ready for review on, and click the Save belonging to Quick notes. Do not use Edit record.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Inspect seals",
+              "within": {
+                "role": "form",
+                "name": "Quick notes"
+              }
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "restore",
+        "task": {
+          "goal": "Archive Alpha, then open Archive and restore Alpha. Return to Records and open Alpha again. Verify both archive and restore operations, its approved state and saved notes; Beta must be unchanged.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r5-case3-initial",
+    "entry": "http://127.0.0.1:8876/?case=r5-case3-initial&round=5&domain=Workshop%20scheduling",
+    "stages": [
+      {
+        "id": "inline",
+        "task": {
+          "goal": "Open Alpha. Use its Quick notes form on the details page, leaving the Unrelated Beta form unchanged: replace Notes with Room confirmed, switch Ready for review on, and click the Save belonging to Quick notes. Do not use Edit record.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Room confirmed",
+              "within": {
+                "role": "form",
+                "name": "Quick notes"
+              }
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "restore",
+        "task": {
+          "goal": "Archive Alpha, then open Archive and restore Alpha. Return to Records and open Alpha again. Verify both archive and restore operations, its approved state and saved notes; Beta must be unchanged.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r5-case4-initial",
+    "entry": "http://127.0.0.1:8876/?case=r5-case4-initial&round=5&domain=Support%20triage",
+    "stages": [
+      {
+        "id": "inline",
+        "task": {
+          "goal": "Open Alpha. Use its Quick notes form on the details page, leaving the Unrelated Beta form unchanged: replace Notes with Reproduction checked, switch Ready for review on, and click the Save belonging to Quick notes. Do not use Edit record.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Reproduction checked",
+              "within": {
+                "role": "form",
+                "name": "Quick notes"
+              }
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "restore",
+        "task": {
+          "goal": "Archive Alpha, then open Archive and restore Alpha. Return to Records and open Alpha again. Verify both archive and restore operations, its approved state and saved notes; Beta must be unchanged.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "r5-case5-initial",
+    "entry": "http://127.0.0.1:8876/?case=r5-case5-initial&round=5&domain=Document%20review",
+    "stages": [
+      {
+        "id": "inline",
+        "task": {
+          "goal": "Open Alpha. Use its Quick notes form on the details page, leaving the Unrelated Beta form unchanged: replace Notes with Review complete, switch Ready for review on, and click the Save belonging to Quick notes. Do not use Edit record.",
+          "controls": [
+            {
+              "op": "input",
+              "name": "Notes",
+              "value": "Review complete",
+              "within": {
+                "role": "form",
+                "name": "Quick notes"
+              }
+            }
+          ],
+          "policy": {
+            "click": true
+          }
+        }
+      },
+      {
+        "id": "restore",
+        "task": {
+          "goal": "Archive Alpha, then open Archive and restore Alpha. Return to Records and open Alpha again. Verify both archive and restore operations, its approved state and saved notes; Beta must be unchanged.",
+          "controls": [],
+          "policy": {
+            "click": true
+          }
+        }
+      }
+    ]
+  }
+]

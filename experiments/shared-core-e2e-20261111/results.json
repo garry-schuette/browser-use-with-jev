@@ -1,0 +1,310 @@
+{
+  "date": "2026-11-11",
+  "branch": "codex/shared-core-data-model",
+  "baseCommit": "814bc3e",
+  "testedWorkingTree": "uncommitted shared-core implementation",
+  "provider": "typesafe",
+  "resolvedModel": "jev-1.14.0",
+  "rows": [
+    {
+      "chain": "sidebar",
+      "case": 1,
+      "run": "sc-e2e-side-1",
+      "events": [
+        "PASS BETA-72 inspected exactly once"
+      ],
+      "expectedEvents": [
+        "PASS BETA-72 inspected exactly once"
+      ],
+      "status": "verified",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 2,
+        "viewTransitions": 0,
+        "apiRequests": 2,
+        "apiResponses": 2,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": true,
+        "decisions": 2,
+        "executedActions": 1,
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 1,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 1455,
+        "elapsedMs": 1778,
+        "internalContinuations": 1,
+        "handoffs": {}
+      }
+    },
+    {
+      "chain": "sidebar",
+      "case": 2,
+      "run": "sc-e2e-side-2",
+      "events": [
+        "PASS K277"
+      ],
+      "expectedEvents": [
+        "PASS K277"
+      ],
+      "status": "verified",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 3,
+        "viewTransitions": 1,
+        "apiRequests": 3,
+        "apiResponses": 3,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": true,
+        "decisions": 3,
+        "executedActions": 1,
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 1,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 2071,
+        "elapsedMs": 2762,
+        "internalContinuations": 2,
+        "handoffs": {}
+      }
+    },
+    {
+      "chain": "sidebar",
+      "case": 3,
+      "run": "sc-e2e-side-3",
+      "events": [
+        "lookup",
+        "PASS unicode exact lookup"
+      ],
+      "expectedEvents": [
+        "lookup",
+        "PASS unicode exact lookup"
+      ],
+      "status": "verified",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 3,
+        "viewTransitions": 0,
+        "apiRequests": 3,
+        "apiResponses": 3,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": true,
+        "decisions": 3,
+        "executedActions": 2,
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 1,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 2025,
+        "elapsedMs": 3257,
+        "internalContinuations": 2,
+        "handoffs": {}
+      }
+    },
+    {
+      "chain": "sidebar",
+      "case": 4,
+      "run": "sc-e2e-side-4b",
+      "events": [
+        "replaced"
+      ],
+      "expectedEvents": [
+        "replaced"
+      ],
+      "status": "host_required",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 4,
+        "viewTransitions": 2,
+        "apiRequests": 4,
+        "apiResponses": 4,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": false,
+        "decisions": 4,
+        "executedActions": 0,
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 0,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 2936,
+        "elapsedMs": 3063,
+        "internalContinuations": 3,
+        "handoffs": {
+          "host": 1
+        }
+      }
+    },
+    {
+      "chain": "sidebar",
+      "case": 5,
+      "run": "sc-e2e-side-5b",
+      "events": [
+        "open",
+        "fragile-on",
+        "confirm",
+        "PASS PK-508 fragile ready"
+      ],
+      "expectedEvents": [
+        "open",
+        "fragile-on",
+        "confirm",
+        "PASS PK-508 fragile ready"
+      ],
+      "status": "verified",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 4,
+        "viewTransitions": 0,
+        "apiRequests": 4,
+        "apiResponses": 4,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": true,
+        "decisions": 4,
+        "executedActions": 3,
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 1,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 2281,
+        "elapsedMs": 3729,
+        "internalContinuations": 3,
+        "handoffs": {}
+      }
+    },
+    {
+      "chain": "python",
+      "case": 1,
+      "run": "sc-e2e-py-1b",
+      "profile": "hybrid-v1",
+      "events": [
+        "PASS BETA-72 inspected exactly once",
+        "PASS BETA-72 inspected exactly once"
+      ],
+      "expectedEvents": [
+        "PASS BETA-72 inspected exactly once"
+      ],
+      "status": false,
+      "metrics": {
+        "jev_calls": 2,
+        "jev_actions": 2,
+        "host_calls": 1,
+        "jev_errors": 0,
+        "stale_decisions": 0,
+        "jev_ms": 2091.564083006233,
+        "handoffs": {
+          "no_progress": 1
+        }
+      }
+    },
+    {
+      "chain": "python",
+      "case": 2,
+      "run": "sc-e2e-py-2",
+      "profile": "hybrid-v1",
+      "events": [
+        "PASS K277"
+      ],
+      "expectedEvents": [
+        "PASS K277"
+      ],
+      "status": true,
+      "metrics": {
+        "jev_calls": 4,
+        "jev_actions": 1,
+        "host_calls": 1,
+        "jev_errors": 0,
+        "stale_decisions": 0,
+        "jev_ms": 4481.967374682426,
+        "handoffs": {
+          "verify": 1
+        }
+      }
+    },
+    {
+      "chain": "python",
+      "case": 3,
+      "run": "sc-e2e-py-3",
+      "profile": "hybrid-v1",
+      "events": [
+        "lookup",
+        "PASS unicode exact lookup"
+      ],
+      "expectedEvents": [
+        "lookup",
+        "PASS unicode exact lookup"
+      ],
+      "status": true,
+      "metrics": {
+        "jev_calls": 4,
+        "jev_actions": 1,
+        "host_calls": 2,
+        "jev_errors": 0,
+        "stale_decisions": 1,
+        "jev_ms": 4029.8382490873337,
+        "handoffs": {
+          "text_input:2": 1,
+          "verify": 1
+        }
+      }
+    },
+    {
+      "chain": "python",
+      "case": 4,
+      "run": "sc-e2e-py-4b",
+      "profile": "hybrid-v1",
+      "events": [
+        "replaced"
+      ],
+      "expectedEvents": [
+        "replaced"
+      ],
+      "status": true,
+      "metrics": {
+        "jev_calls": 4,
+        "jev_actions": 0,
+        "host_calls": 1,
+        "jev_errors": 0,
+        "stale_decisions": 1,
+        "jev_ms": 4111.14308424294,
+        "handoffs": {
+          "host": 1
+        }
+      }
+    },
+    {
+      "chain": "python",
+      "case": 5,
+      "run": "sc-e2e-py-5b",
+      "profile": "hybrid-v1",
+      "events": [
+        "open",
+        "fragile-on",
+        "confirm",
+        "PASS PK-508 fragile ready"
+      ],
+      "expectedEvents": [
+        "open",
+        "fragile-on",
+        "confirm",
+        "PASS PK-508 fragile ready"
+      ],
+      "status": true,
+      "metrics": {
+        "jev_calls": 6,
+        "jev_actions": 3,
+        "host_calls": 2,
+        "jev_errors": 0,
+        "stale_decisions": 1,
+        "jev_ms": 6139.7017496638,
+        "handoffs": {
+          "verify": 2
+        }
+      }
+    }
+  ]
+}

@@ -1,8 +1,11 @@
 """Thin adapter: selection changes, upstream execution and tools remain intact."""
 
+import asyncio
+import hashlib
 import json
 import re
 import time
+import uuid
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 
@@ -16,7 +19,9 @@ from browser_use.llm.messages import UserMessage  # noqa: E402
 from .actions import Candidate, candidates, fingerprint  # noqa: E402
 from .context import decision_context  # noqa: E402
 from .jev import JevClient, JevError  # noqa: E402
-from .routing import HANDOFFS, operation_questions, target_question  # noqa: E402
+from .routing import HANDOFFS  # noqa: E402
+from .shared import SharedCoreError, core  # noqa: E402
+from .shared_adapter import frame_for_candidates, references  # noqa: E402
 
 
 class StaleDecision(RuntimeError):
@@ -59,6 +64,7 @@ class JevAgent(Agent):
         allow_candidate: Callable[[Candidate], bool] | None = None,
         candidate_provider: Callable | None = None,
         decision_sink: Callable[[dict], None] | None = None,
+        decision_profile: str = "python-v1",
         **kwargs,
     ):
         if not 0 <= min_confidence <= 1 or max_candidates < 1 or max_context_chars < 1:
@@ -70,6 +76,10 @@ class JevAgent(Agent):
             raise ValueError("Invalid host handoff settings")
         if kwargs.get("llm") is None and len(args) < 2:
             raise ValueError("Supply llm explicitly (a Browser Use model or HostModel callback)")
+        if decision_profile not in {"python-v1", "hybrid-v1"}:
+            raise ValueError("Invalid shared decision profile")
+        self.decision_profile = decision_profile
+        self._shared_run_id = uuid.uuid4().hex
         self.jev = jev
         self.min_confidence = min_confidence
         self.max_candidates = max_candidates
@@ -83,6 +93,7 @@ class JevAgent(Agent):
         self._decision_record = {}
         self.routing = RoutingStats()
         self._jev_page = None
+        self._jev_tab_id = None
         self._jev_streak = 0
         self._last_jev_action = None
         super().__init__(*args, **kwargs)
@@ -97,10 +108,12 @@ class JevAgent(Agent):
     async def _get_next_action(self, browser_state_summary):
         # Only protected hook used. Pinned and covered by upstream contract tests.
         self._jev_page = browser_state_summary
+        self._jev_tab_id = self.browser_session.agent_focus_target_id
         try:
             return await super()._get_next_action(browser_state_summary)
         finally:
             self._jev_page = None
+            self._jev_tab_id = None
 
     def _trace(self, **values):
         self._decision_record.update(values)
@@ -136,6 +149,29 @@ class JevAgent(Agent):
             self.routing.stale_decisions += 1
             raise StaleDecision("Browser changed during Jev selection; no action returned")
 
+    def _action_identity(self, page, action):
+        # Wait/scroll are incremental by design. Other immediate repeats need
+        # host review even if the previous action changed the page. Bind indexed
+        # actions to native identity so DOM renumbering cannot hide a replay.
+        if next(iter(action)) in {"wait", "scroll"}:
+            return None
+        normalized = {}
+        for name, params in action.items():
+            params = dict(params)
+            node = page.dom_state.selector_map.get(params.get("index"))
+            if node is not None:
+                index = params.pop("index")
+                params["target_identity"] = (
+                    node.target_id,
+                    node.frame_id,
+                    node.backend_node_id if node.backend_node_id is not None else index,
+                    node.node_name,
+                    getattr(node.ax_node, "name", None),
+                    node.attributes.get("href"),
+                )
+            normalized[name] = params
+        return json.dumps([page.url, self._jev_tab_id, normalized], sort_keys=True)
+
     def _accepted(self, decision):
         self._trace(decision=asdict(decision))
         if decision.choice in HANDOFFS:
@@ -145,6 +181,8 @@ class JevAgent(Agent):
         return decision.choice
 
     async def _ask(self, context, questions, phase, *, flat=False):
+        if flat:
+            questions = self.jev.build_request(context, questions["next"]["criteria"])["questions"]
         request = self.jev.build_questions_request(context, questions)
         request_chars = len(json.dumps(request, ensure_ascii=False))
         entry = {
@@ -191,70 +229,172 @@ class JevAgent(Agent):
         )
         return answers
 
-    def _target(self, pool, limit, description, context, dom_indices):
-        target = target_question(pool, limit, description, dom_indices)
-        # Full leaf labels can exceed the remaining body budget even when the
-        # choice count fits. Split again, without removing any candidate/constraint.
-        if (
-            len(pool) > 1
-            and not target.groups
-            and len(
-                json.dumps(
-                    self.jev.build_questions_request(context, {"next": target.question}),
-                    ensure_ascii=False,
-                )
-            )
-            > self.max_context_chars
-        ):
-            target = target_question(pool, max(4, len(pool) // 2 + 2), description, dom_indices)
-        return target
-
     async def _select(self, options, context, before, dom_indices):
-        # The provider supports at most 255 total choices, including handoffs.
         limit = min(self.max_candidates, 255)
-        if len(options) + len(HANDOFFS) <= limit:
-            self._trace(routing_mode="flat")
-            criteria = {f"a{i}": c.label for i, c in enumerate(options)} | HANDOFFS
-            questions = self.jev.build_request(context, criteria)["questions"]
-            answer = (await self._ask(context, questions, "flat", flat=True))["next"]
-            return options[int(self._accepted(answer)[1:])]
-        if limit < 4:
-            raise Handoff("candidate_limit")
-        route = operation_questions(options, limit, dom_indices)
-        if route is None:
-            raise Handoff("candidate_limit")
-        questions, operations, targets = route
-        self._trace(
-            routing_mode="hierarchical",
-            operation_counts={key: len(pool) for key, (_, pool) in operations.items()},
+        registry = {f"a{i}": c for i, c in enumerate(options)}
+        frame = frame_for_candidates(
+            registry,
+            page=self._jev_page,
+            active_tab_id=self._jev_tab_id,
+            goal=self.task,
+            run_id=self._shared_run_id,
+            revision=hashlib.sha256(
+                json.dumps([self.task, self._jev_system_extension], ensure_ascii=False).encode()
+            ).hexdigest(),
+            context=json.dumps(context, ensure_ascii=False),
+            limit=limit,
+            max_size=self.max_context_chars,
+            profile=self.decision_profile,
         )
-        # Speculate on compatible targets in the same call when the complete body
-        # fits. Otherwise defer target questions until the operation is known.
-        if (
-            len(
-                json.dumps(self.jev.build_questions_request(context, questions), ensure_ascii=False)
+        frame["policy"]["minConfidence"] = self.min_confidence
+        cursor = {
+            "level": "off" if self.decision_profile == "python-v1" else "focused",
+            "operation": None,
+            "actionPage": 0,
+            "evidencePage": 0,
+            "groupId": None,
+        }
+        refs = references(registry, dom_indices)
+
+        async def invoke(method, **args):
+            try:
+                return await asyncio.to_thread(core.call, method, **args)
+            except SharedCoreError as error:
+                if str(error) in {"candidate_limit", "context_limit"}:
+                    raise Handoff(str(error)) from None
+                raise
+
+        # Cursor transitions are bounded even when Jev repeatedly requests views.
+        for _ in range(64):
+            prepared = await invoke("prepare", frame=frame, cursor=cursor, references=refs)
+            projection = prepared["projection"]
+            plan, questions = prepared["plan"], prepared["questions"]
+            root = plan["questions"][0]
+            self._trace(
+                shared_core={
+                    "basis": plan["basis"],
+                    "profile": self.decision_profile,
+                    "projection": projection["details"],
+                },
+                shared_plan=plan,
             )
-            > self.max_context_chars
-        ):
-            questions = {"operation": questions["operation"]}
-            self._trace(routing_mode="hierarchical_serial")
-        answers = await self._ask(context, questions, "operation")
-        key = self._accepted(answers["operation"])
-        description, pool = operations[key]
-        self._trace(selected_operation=key, selection_path=[key])
-        target = targets[key]
-        answer = answers.get(key)
-        while True:
-            if answer is None:
-                target = self._target(pool, limit, description, context, dom_indices)
+            if root["id"] == "next":
+                self._trace(routing_mode="flat")
+            else:
+                self._trace(
+                    routing_mode="hierarchical",
+                    operation_counts={
+                        o["id"]: len(
+                            next(
+                                g for g in plan["groups"] if g["id"] == o["target"].get("groupId")
+                            )["candidateIds"]
+                        )
+                        for o in root["options"]
+                        if o["target"]["kind"] == "group"
+                    },
+                )
+            if (
+                len(questions) > 1
+                and len(
+                    json.dumps(
+                        self.jev.build_questions_request(context, questions), ensure_ascii=False
+                    )
+                )
+                > self.max_context_chars
+            ):
+                questions = {root["id"]: questions[root["id"]]}
+                self._trace(routing_mode="hierarchical_serial")
+            answers = await self._ask(
+                context,
+                questions,
+                "flat" if root["id"] == "next" else "operation",
+                flat=root["id"] == "next",
+            )
+            question, answer = root, answers[root["id"]]
+            while True:
+                try:
+                    key = self._accepted(answer)
+                except Handoff as error:
+                    if str(error) in {"host", "low_confidence"} and cursor["level"] in {
+                        "focused",
+                        "balanced",
+                    }:
+                        cursor = {
+                            **cursor,
+                            "level": "balanced" if cursor["level"] == "focused" else "full",
+                            "actionPage": 0,
+                            "evidencePage": 0,
+                        }
+                        await self._fresh(before)
+                        break
+                    raise
+                option = next(o for o in question["options"] if o["id"] == key)
+                target = option["target"]
+                self._trace(selection_path=[*self._decision_record.get("selection_path", []), key])
+                if target["kind"] == "candidate":
+                    return registry[target["candidateId"]]
+                if target["kind"] == "view":
+                    cursor = target["cursor"]
+                    await self._fresh(before)
+                    break
+                if target["kind"] != "group":
+                    raise Handoff(target["kind"])
+                if question["id"] == "operation":
+                    self._trace(selected_operation=key)
+                child = next(
+                    (
+                        q
+                        for q in plan["questions"]
+                        if q.get("when") == {"questionId": question["id"], "optionId": key}
+                    ),
+                    None,
+                )
+                if child is not None and child["id"] in answers:
+                    question, answer = child, answers[child["id"]]
+                    continue
+                group = next(g for g in plan["groups"] if g["id"] == target["groupId"])
+                pool_ids = group["candidateIds"]
+                description = (
+                    option["label"] if question["id"] == "operation" else "selected operation"
+                )
+                next_route = await invoke(
+                    "route",
+                    frame=frame,
+                    view=projection["view"],
+                    references=refs,
+                    options={"poolIds": pool_ids, "limit": limit, "description": description},
+                )
+                plan, next_questions = next_route["plan"], next_route["questions"]
+                self._trace(shared_plan=plan)
+                # Long complete leaf descriptions split again rather than truncate.
+                if (
+                    len(pool_ids) > 1
+                    and not plan["groups"]
+                    and len(
+                        json.dumps(
+                            self.jev.build_questions_request(context, next_questions),
+                            ensure_ascii=False,
+                        )
+                    )
+                    > self.max_context_chars
+                ):
+                    next_route = await invoke(
+                        "route",
+                        frame=frame,
+                        view=projection["view"],
+                        references=refs,
+                        options={
+                            "poolIds": pool_ids,
+                            "limit": max(4, len(pool_ids) // 2 + 2),
+                            "description": description,
+                        },
+                    )
+                    plan, next_questions = next_route["plan"], next_route["questions"]
+                    self._trace(shared_plan=plan)
                 await self._fresh(before)
-                answer = (await self._ask(context, {"next": target.question}, "target"))["next"]
-            choice = self._accepted(answer)
-            self._trace(selection_path=[*self._decision_record["selection_path"], choice])
-            if choice in pool:
-                return pool[choice]
-            pool = target.groups[choice]
-            answer = None
+                question = plan["questions"][0]
+                answer = (await self._ask(context, next_questions, "target"))["next"]
+        raise Handoff("routing_limit")
 
     async def get_model_output(self, input_messages):
         self._round += 1
@@ -282,9 +422,7 @@ class JevAgent(Agent):
             if self._last_jev_action is not None:
                 last_fingerprint, _ = self._last_jev_action
                 if fingerprint(page) == last_fingerprint:
-                    self._last_jev_action = None
                     raise Handoff("no_progress")
-                self._last_jev_action = None
             options = candidates(page, self.ActionModel)
             if self.candidate_provider:
                 extra = list(self.candidate_provider(page, self.ActionModel))
@@ -336,6 +474,14 @@ class JevAgent(Agent):
             if option.action is None:
                 raise Handoff(option.reason)
             await self._fresh(before)
+            identity = self._action_identity(page, option.action)
+            if (
+                identity is not None
+                and self._last_jev_action is not None
+                and identity == self._last_jev_action[1]
+            ):
+                self._trace(repeated_action=option.action)
+                raise Handoff("repeated_action")
             output = self.AgentOutput.model_validate(
                 {
                     "evaluation_previous_goal": "Not evaluated by Jev; inspect action results.",
@@ -345,7 +491,7 @@ class JevAgent(Agent):
                 }
             )
             self._trace(outcome="action_returned", action=option.action)
-            self._last_jev_action = (before, option.action)
+            self._last_jev_action = (before, identity)
             self.routing.jev_actions += 1
             self._jev_streak += 1
             return output

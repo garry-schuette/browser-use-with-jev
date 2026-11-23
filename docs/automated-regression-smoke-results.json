@@ -1,0 +1,224 @@
+{
+  "version": "automated-regression-smoke-v1",
+  "date": "2026-11-10",
+  "protocol": {
+    "version": "site-suite-v2.1",
+    "backend": "dom-locators",
+    "minConfidence": 0.65,
+    "filter": {
+      "level": "focused",
+      "autoFallback": true
+    },
+    "verificationStability": "predicate",
+    "verificationRetries": 2,
+    "completionGuard": true,
+    "maxSteps": 30,
+    "actionSettleMs": 2500,
+    "environment": {
+      "readOnly": true,
+      "maxRetries": 2,
+      "maxTotalRetries": 4,
+      "retryDelaysMs": [
+        500,
+        1500
+      ],
+      "maxRecoveryMs": 7500
+    },
+    "batchStages": 3,
+    "batchBudgetMs": 45000,
+    "stopOnFirstHandoff": true
+  },
+  "sourceHashes": {
+    "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+    "skills/browser-use-with-jev/sidebar-observation.mjs": "a1ea25f89676e3db1075504b6f2ff7e5cf1f56c8ab5f2bf9d097824c75aa878a",
+    "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+    "skills/browser-use-with-jev/sidebar-client.mjs": "57ec89b263b864bc8af8ede16142a226381e10b9efc0a76440334447db1c3d8a",
+    "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+    "skills/browser-use-with-jev/sidebar-filter.mjs": "df075ec1f7fa326c1564e6ac58762667d0e842828cdc3ce4f69e406b0ad29284",
+    "skills/browser-use-with-jev/sidebar.mjs": "bbb8bd4d33c8e8ec5addd11f8e2df7c733c455fc073aad103f8826510bf4dc0a",
+    "skills/browser-use-with-jev/sidebar-dom.mjs": "cf9801cdd0f7b43e4d609f2f49f5af41324eeb65b7486635a508814c5709d17e",
+    "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+    "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+    "skills/browser-use-with-jev/sidebar-environment.mjs": "877205b50b7f64e460df460683d79451bee11e3e8bb43605603ec61d88f6c907",
+    "examples/holdout-v3-goals.mjs": "7ca01a4eda3063cb0d5a9f8ebbf39f07559965e69da9e788d924e9cf2d1e1ce6",
+    "examples/site-suite.mjs": "5f6c14ed04deb3a4b92e5c6c823ba613bfceb7a23ce1703e903ebbeec6564d91",
+    "examples/flight-goal.mjs": "388e209a521a45f84f0a155ca3919b9f8c1b16c87bb0c52dc2bce3b09c8fced1",
+    "examples/holdout-v2-goals.mjs": "9a31def65a674e39138121b3e6f47efdbfa1c36f752ec644ba285de71df69cb3",
+    "examples/site-suite-runner.mjs": "220fc88fda6386ab52719c2f56936922e008b0947aab7f0ac88c0b1ab65fae2b",
+    "examples/public-site-goals.mjs": "a17c756bb2c64ae4e0a498321afdfaeaefaf9f6987723d05324174a64664a112",
+    "examples/site-regression.mjs": "71c3bb08c20a3c6146a389e18e03949707b6873a5df3dbcf6ee759040e4e2e1a",
+    "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b",
+    "examples/site-regression-catalog.mjs": "57ef8a8f7c3c1b7222b3deff3c86513b3ec59f0a2fb12075b41d7682a18d7d61"
+  },
+  "cases": {
+    "govuk-v1": {
+      "id": "govuk-v1",
+      "entry": "https://www.gov.uk/",
+      "backend": "dom-locators",
+      "expectedStages": 8,
+      "verifiedStages": 0,
+      "status": "skipped_spec_review",
+      "metrics": null,
+      "reason": "Reviewed replacement required",
+      "stagesAttempted": []
+    },
+    "gutenberg-v1": {
+      "id": "gutenberg-v1",
+      "entry": "https://www.gutenberg.org/",
+      "backend": "dom-locators",
+      "expectedStages": 8,
+      "verifiedStages": 8,
+      "status": "verified",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 8,
+        "apiRequests": 23,
+        "apiResponses": 23,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": true,
+        "decisions": 23,
+        "executedActions": 9,
+        "reportsSelected": 0,
+        "filterChanges": 6,
+        "completionChecks": 23,
+        "completionSuppressed": 15,
+        "environment": {
+          "reloads": 0,
+          "recovered": 0,
+          "blocks": 0,
+          "events": []
+        },
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 8,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 12787,
+        "elapsedMs": 17638,
+        "internalContinuations": 0,
+        "handoffs": {}
+      },
+      "setupMs": 9413,
+      "stagesAttempted": [
+        {
+          "id": "pg-search",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "pg-bibliography",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "pg-author",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "pg-back-author",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "pg-read",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "pg-chapter",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "pg-back-chapter",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "pg-back-book",
+          "status": "verified",
+          "handoff": null
+        }
+      ]
+    },
+    "govuk-v2": {
+      "id": "govuk-v2",
+      "entry": "https://www.gov.uk/",
+      "backend": "dom-locators",
+      "expectedStages": 8,
+      "verifiedStages": 4,
+      "status": "no_progress",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 5,
+        "apiRequests": 12,
+        "apiResponses": 12,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": false,
+        "decisions": 12,
+        "executedActions": 4,
+        "reportsSelected": 0,
+        "filterChanges": 4,
+        "completionChecks": 12,
+        "completionSuppressed": 7,
+        "environment": {
+          "reloads": 0,
+          "recovered": 0,
+          "blocks": 0,
+          "events": []
+        },
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 4,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 7079,
+        "elapsedMs": 11823,
+        "internalContinuations": 0,
+        "handoffs": {
+          "no_progress": 1
+        }
+      },
+      "setupMs": 8706,
+      "stagesAttempted": [
+        {
+          "id": "gov2-cookies",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "gov2-overview",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "gov2-fees",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "gov2-back-fees",
+          "status": "verified",
+          "handoff": null
+        },
+        {
+          "id": "gov2-urgent",
+          "status": "no_progress",
+          "handoff": "no_progress"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "selectedContracts": 3,
+    "executedContracts": 2,
+    "fullyVerifiedContracts": 1,
+    "skippedReviewContracts": 1
+  },
+  "notes": [
+    "This is a two-task live smoke demonstration, not a full rerun of the old catalogue.",
+    "Gutenberg passed 8/8; GOV.UK v2 stopped at 4/8 on an unchanged click after the passive settling budget.",
+    "The original GOV.UK v1 contract was explicitly skipped for review, not counted as passed."
+  ]
+}

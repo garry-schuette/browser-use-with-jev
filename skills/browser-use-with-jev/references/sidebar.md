@@ -94,7 +94,174 @@ standalone continues to use TypeSafe, not OpenRouter.
 
 ## Actions and handoffs
 
-Explicit controls support `click`, `input`, `scroll`, `press`,
+### Layered decision filtering
+
+For a browser whose native AX observation fails on an otherwise reachable page,
+the optional `sidebar-observation.mjs` can use the documented DOM snapshot of
+the **same existing tab**. `createObservationFallback(nativeTab, domTab)` normally
+forwards native observations/actions. Only availability errors (not permission,
+user-control or disconnect errors) activate the read-only DOM view. This view
+preserves roles, labels, text and observed URLs, but marks indexed controls
+`unavailable` to the native executor. This describes executor availability, not
+whether the website disabled those widgets. It supports evidence verification
+and native browser Back/reload, then returns to AX after navigation. It does not
+provide DOM click/input execution or switch profiles. `observationMetrics()`
+separates native/DOM observations, availability failures and snapshot characters.
+
+When DOM execution is deliberately selected, import `sidebar-dom.mjs` and bind
+the documented DOM handle for that same authorized tab:
+
+```js
+var domBackend = await import('file://<skill-dir>/sidebar-dom.mjs');
+var sessionTab = domBackend.createDOMTab(domTab);
+var session = jev.createSession(sessionTab, options);
+```
+
+This backend exposes checked DOM locator identities in the existing state
+contract, explicitly labeled as DOM indices. It supports named links, buttons,
+text/search inputs, and Enter on the last supplied input after fresh value checks.
+Duplicate links remain separate choices: the complete observed role/name group,
+locator count, ordering and each href must agree before the chosen ordinal is
+used. It never automatically selects the first duplicate. Duplicate inputs are
+unavailable by default; unsupported controls are unavailable. URL/title changes during a snapshot trigger
+up to three fresh reads; persistent churn stops. No native AX click is generated.
+Keep it opt-in and never use it to bypass permission or user interruption errors.
+Its `observationMetrics()` reports DOM reads and dispatched clicks/inputs/keys;
+browser Back and normal lifecycle methods remain available.
+
+Repeated same-name text/search inputs and buttons can be enabled explicitly with
+`createDOMTab(domTab, {duplicateInputs:true, duplicateButtons:true})`. Omit either
+flag to retain that role's default duplicate rejection. Offer repeated input
+controls with their observed `target:{index,role}` and the authorized literal;
+the model selects an exact identity. The adapter rechecks the complete group's
+ancestry, values, count and selected ordinal. Enter preserves that ordinal and
+rejects sibling/group changes before dispatch, including after a checkpoint.
+Same-name submit labels include observed form-field filled/empty state without
+adding literal input to action labels. The parser preserves input values both
+inline and as direct text children. A parent's adapter-only unavailability does
+not disable supported descendant links; actual disabled branches remain blocked.
+
+`examples/parallel-site-suite.mjs` runs independent tasks concurrently, one tab,
+session and transport per case, with ordered stages inside each case. Call
+`createParallelSuite({definitions,openTab,configs,artifactDir,sourceHashes})`, then
+repeat `wait({timeoutMs:25000})` inside CUA until complete. Every checkpoint waits
+for each concurrent case's bounded work; no browser work runs between calls.
+Failures remain terminal for their case, while other cases continue. Do not
+reuse artifact directories. `suite-results.json` and per-case logs/screenshots
+are private, non-overwriting artifacts. The last session-stage metric is not
+whole-case success: inspect the case's status and verified/planned stage count.
+Use one worker queue per concurrent case, because each worker serializes its own
+requests. Source snapshots made by `scripts/freeze_site_suite.mjs` preserve
+imports as well as hashes; use a new snapshot for each code-change round.
+
+Named inactive `tab` controls are supported by the DOM backend; selected tabs
+are visible evidence and unavailable to redundant clicks. Unique comboboxes are
+input targets only after a documented read-only locator inspection confirms an
+input, textarea or contenteditable element. Native select elements remain outside
+this DOM text-input adapter. Unnamed unavailable nodes cannot become action names,
+including metadata immediately adjacent to their state flags.
+
+For complete, pure AX predicates use `completionGuard:true`. `runCompact` (and
+`runPlan`) calls that same verifier with `{precheck:true}` on each current full
+observation. A negative precheck removes VERIFY and includes the unmet-condition
+reason; a positive precheck only permits VERIFY. Final acceptance still requires
+new full evidence and the configured stability check. Prechecks are counted as
+`completionChecks` / `completionSuppressed`, not successful verifications.
+Do not enable this with side-effecting or screenshot-dependent callbacks.
+
+`actionSettleMs:2500` is an optional passive wait after an unchanged action. It
+re-observes within the existing run deadline and cancellation signal, without
+repeating the action. Default remains zero for callers needing immediate handoff.
+
+### Website availability recovery
+
+Wrap the chosen authorized tab/backend with `createEnvironmentTab` from
+`sidebar-environment.mjs`. Configure `allowedOrigins` and explicitly declare
+`readOnly:true` only for navigation that is safe to reload. Defaults allow two
+attempts per resource URL, four total attempts per wrapper, delays of 500/1500 ms
+and a 7500 ms recovery budget. Fragments do not reset the URL budget. Never use
+automatic reload for submissions, transactions or unknown methods.
+
+Compact HTTP 408/500/502/503/504 and equivalent gateway pages are classified
+before Jev inference. After exhaustion they return `environment_transient`.
+429 rate limits, certificate warnings, checkpoints, access denied and 404 are separate non-retryable
+environment outcomes. Recovery never solves a challenge or bypasses a warning.
+Ordinary articles merely mentioning an error code are not error pages.
+Cancellation prevents further reloads; redirects outside allowed origins stop.
+Recovery observations are serialized. After backoff, it checks the same page
+again: spontaneous recovery returns without reloading, while a URL change,
+intervening interaction or new security barrier prevents replay. Input, button,
+Enter and history actions disarm automatic reload; a known HTTP hyperlink or an
+explicit GET navigation is required to re-arm it. Transport errors without an
+observable page are classified and stopped, not blindly reloaded. Only committed
+reload attempts are logged as reloads, with their returned/error outcome.
+
+DOM Enter consumes the last explicitly filled input before dispatch, including
+when dispatch fails. It cannot send a second Enter without another fill. A final
+URL/observation check also prevents target dispatch after locator inspection
+crosses a navigation.
+
+`environmentMetrics()` records attempted reloads, recovered observations, blocks
+and bounded event details separately from Jev-selected and host actions. Persist
+these counts and retain exhausted attempts. No new request to the Jev provider
+is spent on an error page. This policy is independent of API transport retries.
+
+For reproducible evaluations use `examples/site-suite.mjs` inside CUA with an
+already authorized tab. It saves independent batch/final logs and stops on the
+first returned handoff. `examples/site-regression-catalog.mjs` retains historical
+and reviewed contracts; `node scripts/check_site_regression_results.mjs` checks
+the offline ledger. A reviewed contract has a new ID and must not overwrite an
+old held-out result. Source/spec snapshots are frozen before each new evaluation.
+
+The default `filter:{level:'focused', autoFallback:true}` projects the observed
+AX tree without changing the authorization policy or execution targets. It ranks
+whole nodes using task terms, local term frequency, section bodies, target
+ancestry and nearby evidence. Large pools first expose click/input/select/report
+groups alongside browser navigation, then offer concrete targets. Same-name
+discovery targets retain distinct observed identities and ancestry labels;
+there is no automatic first-duplicate selection.
+
+Jev can choose **broader balanced context**, **broader full context**, **other
+operation types**, and (at full level) **next/previous action or evidence pages**.
+These are inference-only operations, never browser clicks. All permitted
+alternatives remain reachable through these options. Oversized individual target
+labels or mandatory context can still require a bounded `context_limit` handoff.
+Every request is measured with its goal, candidates and history against the
+complete 40000-character limit. Omitted evidence is explicitly marked, not
+treated as evidence of absence. Domain routes, queries, numeric acceptance rules
+and expected answers belong in the caller, not in `sidebar-filter.mjs`.
+
+Configuration options:
+
+```js
+filter: {level:'focused', autoFallback:true} // default, operation hierarchy
+filter: {level:'balanced'}                 // wider initial context
+filter: {level:'full', autoFallback:false}  // full paged evidence/actions
+filter: false                             // original unfiltered presentation
+```
+
+`autoFallback:false` disables automatic widening on HOST/low confidence; explicit
+Jev expansion options remain available. Widening cannot bypass denied names,
+disabled branches, origin restrictions or an explicit `contextScope`. Scope
+extraction preserves multiline text/code and ends only at the next AX sibling
+or ancestor, not at a blank payload line.
+
+On incidental page changes the runtime rechecks the selected target's index,
+role, name, ID, ancestry and own attributes plus nearby mutable form controls.
+A changed target or form value prevents dispatch. Back destinations describe
+only locally observed navigation, not the user's general browsing history, and
+the actual destination is always re-observed. Current-run action results are
+included separately from older stage history to prevent repeated transitions.
+
+For staged tasks, `verificationRetries:2` is an opt-in, bounded retry of the
+unchanged goal/predicate after rejection, with host-verifier feedback. It shares
+the remaining time and step budgets. `verificationStability:'predicate'` also
+rechecks every requirement on a second fresh full observation if the page changes
+during verification; default `snapshot` retains strict snapshot equality. Use
+only complete, pure acceptance predicates. Record all rejected attempts; a later
+pass must not erase them.
+
+Explicit controls support `click`, `input`, `select`, `scroll`, `press`,
 `reload`, and `back`. Click/input matches a visible name or `aliases`. Use `role`, `target: {id,
 index, role}` and `within: {name, id, role, index}` to narrow to exactly one
 observed node (all provided fields must match; `within` matches an ancestor).
@@ -222,7 +389,7 @@ one wrapper per action so partial failures remain attributable. Legacy
 Direct tab calls cannot be counted automatically; `hostActions` is recorded
 coverage, never a complete count if wrappers were bypassed.
 
-Never put credentials in the note. Codex handles dropdowns, frames, uploads,
+Never put credentials in the note. Codex handles unsupported dropdowns, frames, uploads,
 graphical controls and extraction with documented CUA tools, then resumes the
 session. These are host actions, not automatic Browser Use tools.
 
@@ -232,9 +399,10 @@ session. These are host actions, not automatic Browser Use tools.
   evidence:freshState})`. After correcting the task, resume to a new VERIFY and
   record acceptance with fresh evidence. Rejection records `verification_rejected`;
   it does not increment successful browser outcomes.
-- `host_required`: handle input/planning or a candidate/context limit. Flat
-  routing allows 252 actions plus HOST/VERIFY/WAIT; the complete request budget
-  is 40000 characters. Excess hands back without truncation.
+- `host_required`: handle input/planning or a candidate/context limit. Each
+  individual request allows 252 choices plus HOST/VERIFY/WAIT and 40000 characters.
+  Default filtering uses bounded operation/target/evidence levels; unfiltered
+  oversized requests still hand back without truncating the goal.
 - `low_confidence`, `no_progress`, `loading_timeout`, `action_error`, `blocked`:
   inspect state before continuing. A failed action may already have had effects.
 - `budget` / `step_limit`: the background runner continues across a single
@@ -262,6 +430,74 @@ An ineffective or failed target stays excluded across chunks until a recorded
 host recovery. Inspect the page and switch entry points instead of blindly
 resuming the same click. A successful host wrapper or legacy host action note
 clears this block; only record recovery after actually performing it.
+
+## Continuous goal tasks
+
+Keep one goal active inside the same runner by offering operations and result
+reports together. Native select candidates use exact host-authorized values:
+
+```js
+controls: [
+  {op:'select', option:'Hardware'},
+  {op:'click', name:'Search'}
+]
+```
+
+The helper locates a unique observed popup containing that option. Jev decides
+whether to select it or choose another offered action; code opens the popup,
+reads fresh option indices, clicks the exact option and checks the selected
+value. Already selected and disabled options are excluded. The two underlying
+clicks are logged in the Jev decision's `nativeActions`; no host-model handoff
+is needed. Multiple popups containing the same value remain ambiguous and
+require a narrower future adapter or host handling.
+
+Use `extractAXTable` from `sidebar-table.mjs` with host-defined column keys,
+exact headers and types (`text`, `number`, `money`, `time`). It maps reordered
+headers and supports tabs or spaces, requires the complete column schema and
+validates every row. Empty/malformed tables and multiple matching tables fail
+before model inference. This is an AX table adapter, not an extractor for
+arbitrary card lists or custom visual widgets.
+
+Provide a `reportProvider(state)` callback on the task. It returns an array of
+`{id, description, data}` alternatives extracted from fresh evidence, or `[]`
+when results have not appeared yet. Include all observed alternatives and an
+explicit no-match outcome where appropriate. Do not preselect a known answer.
+IDs must be unique and data must be finite plain JSON. The callback must throw
+on malformed result evidence instead of manufacturing a no-match result.
+
+Jev can select one of these report candidates in the normal action loop.
+This ends browser mutation and calls the host-defined verifier immediately:
+
+```js
+verify(fresh, {report, decision}) {
+  const rows = extractAXTable(fresh, {columns});
+  return {
+    accepted: checkEveryGoalConstraint(rows, report?.data, decision?.confidence),
+    reason: 'Checked the selected report against all fresh result rows',
+    evidence: fresh,
+  };
+}
+```
+
+A selected report is provisional data. Wrong recommendations, missing reports,
+uncertainty and early VERIFY must fail the independent acceptance checks. Report
+selection increments `reportsSelected` and `apiRequests`, and does not count as
+an executed browser action. No separate VERIFY request is necessary.
+
+Use `session.start(task, {verify})` for the usual single-goal runner, or
+`session.runPlan(stages, {maxMs:20000})` for several bounded goals with a shared
+wall-clock budget. The plan checks the budget through extraction and final
+verification and returns `wallMs`, `budgetMs` and `withinBudget`. Cancellation
+during verification prevents acceptance. Time guards stop new work and reject
+late success; they cannot forcibly interrupt an in-flight CUA call.
+
+For a full-task benchmark, start the caller's timer before initial navigation,
+subtract navigation from the remaining plan budget, and stop after the required
+evidence/log writes. Configure the worker before starting the task and report
+preflight counts separately. Keep the entire measured task in one CUA call.
+The [flight recipe](../../../examples/flight-goal.mjs) contains only domain goal,
+candidate-schema and verification configuration; the select/report engine is
+also exercised by the inventory regression in `tests/sidebar-goal.test.mjs`.
 
 ## Optional local API worker
 
@@ -342,6 +578,9 @@ agent tabs may close at turn end; do not close user-owned tabs as cleanup.
 `session.metrics()` separates decisions, returned CUA actions, recorded host
 notes and handoffs. Decisions include failed attempts; executed actions are not
 proof of their effects. `apiMs` includes queue/network time in worker mode.
+`filterChanges` counts inference-only grouping/widening/page changes; these do
+not increment executed browser actions. Each round logs its filter level,
+operation, pages, retained/omitted node and candidate counts.
 
 Before yielding and after verification, **save a private independent log** using
 a fresh path outside Git. Do not rely solely on conversation tool records. Save

@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Workflow Action Lab</title>
+<style>body{font:16px system-ui;max-width:960px;margin:30px auto;background:#f4f7fa;color:#182331}nav,section,article,form{background:white;padding:18px;margin:12px 0;border:1px solid #ccd4df;border-radius:8px}button,input,select{font:inherit;padding:9px;margin:6px}label{display:block}button{cursor:pointer}pre{white-space:pre-wrap}h1{color:#124d80}</style>
+<h1 id="title"></h1><nav><button onclick="view='records';render()">Records</button><button onclick="view='new';render()">New record</button><button onclick="view='archive';render()">Archive</button><button onclick="view='bulk';render()">Bulk update</button></nav><main></main>
+<script>
+const q=new URLSearchParams(location.search),id=q.get('case'),round=Number(q.get('round')),domain=q.get('domain');
+document.querySelector('#title').textContent=domain+' workspace — '+id;
+let state,view='records',selected,notice='';
+const h=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+async function refresh(){state=await(await fetch('/state?case='+id)).json();render()}
+async function act(e){const r=await fetch('/state?case='+id,{method:'POST',body:JSON.stringify(e)});if(!r.ok)throw Error(await r.text());state=await r.json();notice='Saved '+e.op;render()}
+function openRecord(name){selected=name;view='detail';render()}
+function form(r={},suffix=''){
+return `<form aria-label="${suffix||'Record editor'}" onsubmit="save(event,'${h(r.name)}')">
+<label>Record name<input aria-label="Record name" name="name" required value="${h(r.name)}"></label>
+<label>Notes<textarea aria-label="Notes" name="note" required>${h(r.note)}</textarea></label>
+${round===1?`<label><input type="checkbox" name="approved" ${r.approved?'checked':''}>Ready for review</label>`:''}
+${round===2?`<fieldset><legend>Priority</legend>${['Normal','Urgent'].map(p=>`<label><input type="radio" name="priority" value="${p}" ${(r.priority||'Normal')===p?'checked':''}>${p}</label>`).join('')}</fieldset>`:''}
+${round===3?`<label>Category<select name="category" aria-label="Category">${['General','Research','Operations'].map(p=>`<option ${(r.category||'General')===p?'selected':''}>${p}</option>`).join('')}</select></label>`:''}
+${round===4?`<label>Units<input aria-label="Units" type="number" min="1" max="99" name="amount" value="${h(r.amount||'1')}"></label>`:''}
+${round===5?`<label><input role="switch" type="checkbox" name="approved" ${r.approved?'checked':''}>Ready for review</label>`:''}
+<button type="submit">Save</button></form>`}
+async function save(e,old){e.preventDefault();const f=new FormData(e.target);const r={name:f.get('name'),note:f.get('note'),approved:f.has('approved'),priority:f.get('priority')||'Normal',category:f.get('category')||'General',amount:f.get('amount')||'1',archived:false};
+if(round===1&&!r.approved){notice='Validation: Ready for review must be checked';render();return}
+await act(old?{op:'edit',name:old,patch:r}:{op:'create',record:r});selected=r.name;view='detail';render()}
+function render(){let html=`<p role="status">${h(notice)}</p>`;
+if(view==='records'||view==='archive'){const archive=view==='archive';html+=`<h2>${archive?'Archived records':'Active records'}</h2>`;for(const r of state.records.filter(r=>r.archived===archive))html+=`<article aria-label="${h(r.name)}"><h3>${h(r.name)}</h3><p>${h(r.note)} — ${h(r.priority)} — ${h(r.category)}</p><button onclick="openRecord('${h(r.name)}')">Open ${h(r.name)}</button>${archive?`<button onclick="act({op:'restore',name:'${h(r.name)}'})">Restore ${h(r.name)}</button>`:''}</article>`}
+if(view==='new'){html+='<h2>Create record</h2>'+form()}
+if(view==='edit'){const r=state.records.find(r=>r.name===selected);html+='<h2>Edit '+h(selected)+'</h2>'+form(r)}
+if(view==='detail'){const r=state.records.find(r=>r.name===selected);html+=`<h2>Record details: ${h(r.name)}</h2><dl>${Object.entries(r).map(([k,v])=>`<dt>${h(k)}</dt><dd>${h(v)}</dd>`).join('')}</dl><button onclick="view='edit';render()">Edit record</button><button onclick="act({op:'archive',name:selected});view='records'">Archive record</button><button onclick="view='link';render()">Link record</button>`;
+if(round===5)html+=`<section aria-label="Quick notes"><h3>Quick notes for ${h(r.name)}</h3>${form(r,'Quick notes')}</section><section aria-label="Unrelated Beta"><h3>Unrelated Beta</h3>${form(state.records.find(x=>x.name==='Beta'),'Unrelated Beta')}</section>`}
+if(view==='link'){html+='<h2>Choose related record for '+h(selected)+'</h2>';for(const r of state.records.filter(r=>r.name!==selected&&!r.archived))html+=`<button onclick="act({op:'link',name:selected,target:'${h(r.name)}'});view='detail'">Link to ${h(r.name)}</button>`}
+if(view==='bulk'){html+=`<h2>Bulk update priorities</h2><form onsubmit="event.preventDefault();act({op:'bulk',names:[...new FormData(event.target).getAll('records')]})">${state.records.filter(r=>!r.archived).map(r=>`<label><input type="checkbox" name="records" value="${h(r.name)}">Select ${h(r.name)}</label>`).join('')}<button>Mark selected urgent</button></form>`}
+html+='<section aria-label="Activity"><h2>Activity</h2><ol>'+state.events.map(e=>`<li>${h(JSON.stringify(e))}</li>`).join('')+'</ol></section>';document.querySelector('main').innerHTML=html}
+refresh();
+</script>

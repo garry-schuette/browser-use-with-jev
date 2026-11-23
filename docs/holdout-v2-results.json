@@ -1,0 +1,369 @@
+{
+  "version": "holdout-v2",
+  "date": "2026-11-10",
+  "servedModel": "jev-1.14.0",
+  "protocol": {
+    "version": "site-suite-v2",
+    "backend": "dom-locators",
+    "minConfidence": 0.65,
+    "filter": {
+      "level": "focused",
+      "autoFallback": true
+    },
+    "verificationStability": "predicate",
+    "verificationRetries": 2,
+    "completionGuard": true,
+    "maxSteps": 30,
+    "actionSettleMs": 2500,
+    "environment": {
+      "readOnly": true,
+      "maxRetries": 2,
+      "retryDelaysMs": [
+        500,
+        1500
+      ],
+      "maxRecoveryMs": 7500
+    },
+    "batchStages": 3,
+    "batchBudgetMs": 45000,
+    "stopOnFirstHandoff": true
+  },
+  "sourceHashes": {
+    "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+    "skills/browser-use-with-jev/sidebar-observation.mjs": "a1ea25f89676e3db1075504b6f2ff7e5cf1f56c8ab5f2bf9d097824c75aa878a",
+    "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+    "skills/browser-use-with-jev/sidebar-client.mjs": "57ec89b263b864bc8af8ede16142a226381e10b9efc0a76440334447db1c3d8a",
+    "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+    "skills/browser-use-with-jev/sidebar-filter.mjs": "df075ec1f7fa326c1564e6ac58762667d0e842828cdc3ce4f69e406b0ad29284",
+    "skills/browser-use-with-jev/sidebar.mjs": "b526f44009b1d9fd9d8b5017cbca70cb505b193c6b6d2d02131cb1f037316938",
+    "skills/browser-use-with-jev/sidebar-dom.mjs": "086b5f794023ac8245092b6351a22d5183810e5455470904eb77b0eabc584080",
+    "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+    "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+    "skills/browser-use-with-jev/sidebar-environment.mjs": "d5129e4dc507529ef874a4eb1a220190bb496cb3887010f8be545cac6efecb8e",
+    "examples/public-site-goals.mjs": "a17c756bb2c64ae4e0a498321afdfaeaefaf9f6987723d05324174a64664a112",
+    "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b",
+    "examples/site-regression.mjs": "71c3bb08c20a3c6146a389e18e03949707b6873a5df3dbcf6ee759040e4e2e1a",
+    "examples/site-suite.mjs": "66b62d031ed6d8709163531464558083ab3eede6f5673540e97ec720f39cd8d8",
+    "examples/holdout-v2-goals.mjs": "9a31def65a674e39138121b3e6f47efdbfa1c36f752ec644ba285de71df69cb3"
+  },
+  "summary": {
+    "fullyVerifiedTasks": 0,
+    "totalTasks": 5,
+    "verifiedStages": 6,
+    "plannedStages": 40,
+    "apiRequests": 39,
+    "apiResponses": 39,
+    "executedActions": 8,
+    "environmentBlockedTasks": 2,
+    "hostActions": 0
+  },
+  "cases": {
+    "nasa-h2": {
+      "id": "nasa-h2",
+      "entry": "https://science.nasa.gov/solar-system/",
+      "backend": "dom-locators",
+      "expectedStages": 8,
+      "status": "host_required",
+      "verifiedStages": 1,
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 2,
+        "apiRequests": 8,
+        "apiResponses": 8,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": false,
+        "decisions": 8,
+        "executedActions": 2,
+        "reportsSelected": 0,
+        "filterChanges": 4,
+        "completionChecks": 8,
+        "completionSuppressed": 7,
+        "environment": {
+          "reloads": 0,
+          "recovered": 0,
+          "blocks": 0,
+          "events": []
+        },
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 1,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 4262,
+        "elapsedMs": 6229,
+        "internalContinuations": 0,
+        "handoffs": {
+          "host": 1
+        }
+      },
+      "attribution": "spec_contract",
+      "observation": "Reached Mercury Facts with required Mercury content; frozen overview predicate requires /mercury/ instead of the observed /mercury/facts/. HOST, not accepted.",
+      "stagesAttempted": [
+        {
+          "id": "nasa-planets",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 17, Title: \"About the Planets\", URL: \"https://science.nasa.gov/solar-system/planets/\"."
+        },
+        {
+          "id": "nasa-mercury",
+          "status": "host_required",
+          "handoff": "host",
+          "stateHeader": "Browser tab: 17, Title: \"Mercury: Facts\", URL: \"https://science.nasa.gov/mercury/facts/\"."
+        }
+      ]
+    },
+    "nps-h2": {
+      "id": "nps-h2",
+      "entry": "https://www.nps.gov/yose/index.htm",
+      "backend": "dom-locators",
+      "expectedStages": 8,
+      "status": "low_confidence",
+      "verifiedStages": 3,
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 4,
+        "apiRequests": 16,
+        "apiResponses": 16,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": false,
+        "decisions": 16,
+        "executedActions": 4,
+        "reportsSelected": 0,
+        "filterChanges": 7,
+        "completionChecks": 16,
+        "completionSuppressed": 13,
+        "environment": {
+          "reloads": 0,
+          "recovered": 0,
+          "blocks": 0,
+          "events": []
+        },
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 3,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 9158,
+        "elapsedMs": 13046,
+        "internalContinuations": 0,
+        "handoffs": {
+          "low_confidence": 1
+        }
+      },
+      "attribution": "model_navigation",
+      "observation": "Correct Directions Details link remained offered; final proposed Directions accordion click had confidence 0.38 and was not executed.",
+      "stagesAttempted": [
+        {
+          "id": "park-info",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 18, Title: \"Basic Information - Yosemite National Park (U.S. National Park Service)\", URL: \"https://www.nps.gov/yose/planyourvisit/basicinfo.htm\"."
+        },
+        {
+          "id": "park-hours",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 18, Title: \"Operating Hours & Seasons - Yosemite National Park (U.S. National Park Service)\", URL: \"https://www.nps.gov/yose/planyourvisit/hours.htm\"."
+        },
+        {
+          "id": "park-back-hours",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 18, Title: \"Basic Information - Yosemite National Park (U.S. National Park Service)\", URL: \"https://www.nps.gov/yose/planyourvisit/basicinfo.htm\"."
+        },
+        {
+          "id": "park-directions",
+          "status": "low_confidence",
+          "handoff": "low_confidence",
+          "stateHeader": "Browser tab: 18, Title: \"Basic Information - Yosemite National Park (U.S. National Park Service)\", URL: \"https://www.nps.gov/yose/planyourvisit/basicinfo.htm\"."
+        }
+      ]
+    },
+    "npm-h2": {
+      "id": "npm-h2",
+      "entry": "https://www.npmjs.com/package/express",
+      "backend": "dom-locators",
+      "expectedStages": 8,
+      "status": "blocked",
+      "verifiedStages": 0,
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 0,
+        "apiRequests": 0,
+        "apiResponses": 0,
+        "apiSuccessRate": null,
+        "browserTaskVerified": false,
+        "decisions": 0,
+        "executedActions": 0,
+        "reportsSelected": 0,
+        "filterChanges": 0,
+        "completionChecks": 0,
+        "completionSuppressed": 0,
+        "environment": {
+          "reloads": 0,
+          "recovered": 0,
+          "blocks": 1,
+          "events": [
+            {
+              "category": "checkpoint",
+              "retryable": false,
+              "url": "https://www.npmjs.com/package/express",
+              "attempt": 0,
+              "action": "blocked"
+            }
+          ]
+        },
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 0,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 0,
+        "elapsedMs": 0,
+        "internalContinuations": 0,
+        "handoffs": {
+          "environment_checkpoint": 1
+        }
+      },
+      "attribution": "environment_checkpoint",
+      "observation": "Localized security verification page; blocked before any Jev request; no reload or challenge interaction.",
+      "stagesAttempted": [
+        {
+          "id": "npm-overview",
+          "status": "blocked",
+          "handoff": "environment_checkpoint",
+          "error": "Website security checkpoint requires host inspection"
+        }
+      ]
+    },
+    "stackoverflow-h2": {
+      "id": "stackoverflow-h2",
+      "entry": "https://stackoverflow.com/help",
+      "backend": "dom-locators",
+      "expectedStages": 8,
+      "status": "blocked",
+      "verifiedStages": 0,
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 0,
+        "apiRequests": 0,
+        "apiResponses": 0,
+        "apiSuccessRate": null,
+        "browserTaskVerified": false,
+        "decisions": 0,
+        "executedActions": 0,
+        "reportsSelected": 0,
+        "filterChanges": 0,
+        "completionChecks": 0,
+        "completionSuppressed": 0,
+        "environment": {
+          "reloads": 0,
+          "recovered": 0,
+          "blocks": 1,
+          "events": [
+            {
+              "category": "permanent",
+              "retryable": false,
+              "url": "https://stackoverflow.com/help",
+              "attempt": 0,
+              "action": "blocked"
+            }
+          ]
+        },
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 0,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 0,
+        "elapsedMs": 0,
+        "internalContinuations": 0,
+        "handoffs": {
+          "environment_permanent": 1
+        }
+      },
+      "attribution": "environment_permanent",
+      "observation": "Access Denied/IP block; blocked before any Jev request; no retry.",
+      "stagesAttempted": [
+        {
+          "id": "help-ask",
+          "status": "blocked",
+          "handoff": "environment_permanent",
+          "error": "Website returned a non-retryable error page"
+        }
+      ]
+    },
+    "ikea-h2": {
+      "id": "ikea-h2",
+      "entry": "https://www.ikea.com/us/en/",
+      "backend": "dom-locators",
+      "expectedStages": 8,
+      "status": "low_confidence",
+      "verifiedStages": 2,
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 3,
+        "apiRequests": 15,
+        "apiResponses": 15,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": false,
+        "decisions": 15,
+        "executedActions": 2,
+        "reportsSelected": 0,
+        "filterChanges": 7,
+        "completionChecks": 15,
+        "completionSuppressed": 13,
+        "environment": {
+          "reloads": 0,
+          "recovered": 0,
+          "blocks": 0,
+          "events": []
+        },
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 2,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 7361,
+        "elapsedMs": 10017,
+        "internalContinuations": 0,
+        "handoffs": {
+          "low_confidence": 1
+        }
+      },
+      "attribution": "spec_contract_and_uncertainty",
+      "observation": "Product and measurements passed. Measurements is inline; next frozen stage assumes a closable drawer and excludes every dialog, including unrelated Privacy UI. Model proposed Overview at 0.33 and stopped.",
+      "stagesAttempted": [
+        {
+          "id": "ikea-product",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 21, Title: \"Blue BILLY Bookcase, 153/4x11x791/2\\\" - IKEA\", URL: \"https://www.ikea.com/us/en/p/billy-bookcase-blue-40594928/\"."
+        },
+        {
+          "id": "ikea-measurements",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 21, Title: \"Blue BILLY Bookcase, 153/4x11x791/2\\\" - IKEA\", URL: \"https://www.ikea.com/us/en/p/billy-bookcase-blue-40594928/\"."
+        },
+        {
+          "id": "ikea-close-measurements",
+          "status": "low_confidence",
+          "handoff": "low_confidence",
+          "stateHeader": "Browser tab: 21, Title: \"Blue BILLY Bookcase, 153/4x11x791/2\\\" - IKEA\", URL: \"https://www.ikea.com/us/en/p/billy-bookcase-blue-40594928/\"."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Entry UI inspected before source/spec freeze; localized checkpoint classification completed during preflight.",
+    "No implementation or predicate edits after the first measured holdout decision; no task replacement or host recovery.",
+    "All five cases stopped on first returned failure/handoff. Remaining stages are unverified.",
+    "Initial navigation, synthetic preflight and postmortem read-only observations are excluded from action/decision totals.",
+    "This fixed evaluation used the DOM locator backend; it is not an unrestricted browser benchmark.",
+    "IKEA task used a directly observed featured-product link, not search or comparison. No advertised WebMCP search/comparison action was required.",
+    "No 504 occurred in the live final regression or new holdout; transient recovery was verified with deterministic injected faults.",
+    "Full private traces and screenshots remain outside Git."
+  ]
+}

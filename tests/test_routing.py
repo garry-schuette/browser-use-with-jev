@@ -98,6 +98,72 @@ async def test_unchanged_state_after_jev_action_routes_to_host(agent):
     host.assert_awaited_once()
 
 
+@pytest.mark.parametrize("profile", ["python-v1", "hybrid-v1"])
+@pytest.mark.parametrize("reindex", [False, True])
+async def test_completed_click_is_not_replayed_when_button_remains_available(
+    agent, page, profile, reindex
+):
+    instance, host = agent
+    instance.task = "View package BETA-72 exactly once"
+    instance.decision_profile = profile
+    page.dom_state.selector_map[1].ax_node.name = "View package"
+    events = []
+    first = await instance.get_model_output([])
+    if first.action[0].model_dump(exclude_none=True) == {"click": {"index": 1}}:
+        events.append("BETA-72 inspected")
+    page.dom_state.llm_representation = lambda: "PASS BETA-72 inspected exactly once"
+    if reindex:
+        page.dom_state.selector_map[14] = page.dom_state.selector_map.pop(1)
+    page.dom_state.selector_map.pop(2)
+    second = await instance.get_model_output([])
+    if "click" in second.action[0].model_dump(exclude_none=True):
+        events.append("BETA-72 inspected")
+    assert events == ["BETA-72 inspected"]
+    assert instance.routing.handoffs == {"repeated_action": 1}
+    assert instance.routing.jev_actions == 1
+    assert instance.jev.choose.await_count == 2
+    host.assert_awaited_once()
+
+
+async def test_reused_dom_index_for_a_new_target_can_continue_without_review(agent, page):
+    instance, host = agent
+    await instance.get_model_output([])
+    page.dom_state.selector_map[1].backend_node_id = 999
+    await instance.get_model_output([])
+    assert instance.routing.jev_actions == 2
+    host.assert_not_called()
+
+
+async def test_host_review_can_resume_a_legitimate_repeated_action(agent, page):
+    instance, host = agent
+    await instance.get_model_output([])
+    page.dom_state.llm_representation = lambda: "Updated result; control remains available"
+    await instance.get_model_output([])
+    assert instance.routing.handoffs == {"repeated_action": 1}
+    host.assert_awaited_once()
+    # The host owns the next decision. Review must not permanently blacklist
+    # a target: a subsequent delegation can legitimately use it again.
+    await instance.get_model_output([])
+    assert instance.routing.jev_actions == 2
+    assert instance.jev.choose.await_count == 3
+
+
+@pytest.mark.parametrize(
+    "action", [{"wait": {"seconds": 1}}, {"scroll": {"down": True, "pages": 1}}]
+)
+async def test_progressing_passive_actions_can_repeat_without_review(agent, page, action):
+    from browser_use_with_jev import Candidate
+
+    instance, host = agent
+    instance.candidate_provider = lambda p, s: [Candidate("Continue observing", action)]
+    instance.allow_candidate = lambda c: c.action == action
+    await instance.get_model_output([])
+    page.dom_state.llm_representation = lambda: "Fresh loading or scrolling evidence"
+    await instance.get_model_output([])
+    assert instance.routing.jev_actions == 2
+    host.assert_not_called()
+
+
 def test_date_fields_offer_click_and_invalid_navigation_is_filtered(page):
     model = Tools().registry.create_action_model()
     page.dom_state.selector_map[2].attributes = {"readonly": "", "placeholder": "入住日期"}

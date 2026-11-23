@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-11",
+  "workspace": "/Users/a1234/Documents/ChatGPT/jev",
+  "scope": "Post-merge focused live rerun of S1 in both Python profiles; original 10-row matrix was not rerun or overwritten",
+  "provider": "typesafe",
+  "rows": [
+    {
+      "chain": "python",
+      "case": 1,
+      "run": "python-v1",
+      "profile": "python-v1",
+      "events": [
+        "PASS BETA-72 inspected exactly once"
+      ],
+      "expectedEvents": [
+        "PASS BETA-72 inspected exactly once"
+      ],
+      "status": "verified",
+      "result": {
+        "case": 1,
+        "profile": "python-v1",
+        "success": true,
+        "final_result": "Verified BETA-72 was inspected exactly once; ALPHA-18 was not inspected.",
+        "routing": {
+          "jev_calls": 2,
+          "jev_actions": 1,
+          "host_calls": 1,
+          "jev_errors": 0,
+          "stale_decisions": 0,
+          "jev_ms": 3180.892708245665,
+          "handoffs": {
+            "repeated_action": 1
+          }
+        }
+      }
+    },
+    {
+      "chain": "python",
+      "case": 1,
+      "run": "hybrid-v1",
+      "profile": "hybrid-v1",
+      "events": [
+        "PASS BETA-72 inspected exactly once"
+      ],
+      "expectedEvents": [
+        "PASS BETA-72 inspected exactly once"
+      ],
+      "status": "verified",
+      "result": {
+        "case": 1,
+        "profile": "hybrid-v1",
+        "success": true,
+        "final_result": "Verified BETA-72 was inspected exactly once; ALPHA-18 was not inspected.",
+        "routing": {
+          "jev_calls": 2,
+          "jev_actions": 1,
+          "host_calls": 1,
+          "jev_errors": 0,
+          "stale_decisions": 0,
+          "jev_ms": 2012.2473742812872,
+          "handoffs": {
+            "repeated_action": 1
+          }
+        }
+      }
+    }
+  ],
+  "checks": {
+    "python_tests": 135,
+    "node_tests": 205,
+    "shared_contract_examples": 6,
+    "ruff": "passed",
+    "build": "wheel and sdist passed; packaged worker exercised",
+    "doctor": "both modes passed",
+    "historical_ledgers": "58 cases reconciled"
+  }
+}

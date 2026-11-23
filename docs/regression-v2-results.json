@@ -1,0 +1,1013 @@
+{
+  "version": "regression-v2",
+  "date": "2026-11-10",
+  "runs": [
+    {
+      "id": "regression-v2-a",
+      "sourceHashes": {
+        "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+        "skills/browser-use-with-jev/sidebar-observation.mjs": "a1ea25f89676e3db1075504b6f2ff7e5cf1f56c8ab5f2bf9d097824c75aa878a",
+        "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+        "skills/browser-use-with-jev/sidebar-client.mjs": "57ec89b263b864bc8af8ede16142a226381e10b9efc0a76440334447db1c3d8a",
+        "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+        "skills/browser-use-with-jev/sidebar-filter.mjs": "df075ec1f7fa326c1564e6ac58762667d0e842828cdc3ce4f69e406b0ad29284",
+        "skills/browser-use-with-jev/sidebar.mjs": "35347299035718ff8f20c7f4885bc00daf151cfa8e73c90a8b0be4bede1a3f47",
+        "skills/browser-use-with-jev/sidebar-dom.mjs": "086b5f794023ac8245092b6351a22d5183810e5455470904eb77b0eabc584080",
+        "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+        "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+        "skills/browser-use-with-jev/sidebar-environment.mjs": "b9fbf33be480b6e78fe223c579d330badf5458dddd5729efff2a0e6c73f70279",
+        "examples/public-site-goals.mjs": "a17c756bb2c64ae4e0a498321afdfaeaefaf9f6987723d05324174a64664a112",
+        "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b",
+        "examples/site-regression.mjs": "dfb142d5b0031bef6ca54f36b39d5770487e0edf469a45277a5826c40e94e544",
+        "examples/site-suite.mjs": "19652f11105e523766325b1c2d072a88ed3da63531dd956911a4e687d49ab7cb"
+      },
+      "cases": {
+        "pypi-v1": {
+          "id": "pypi-v1",
+          "expectedStages": 7,
+          "verifiedStages": 4,
+          "status": "host_required",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 5,
+            "apiRequests": 14,
+            "apiResponses": 14,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": false,
+            "decisions": 14,
+            "executedActions": 4,
+            "reportsSelected": 0,
+            "filterChanges": 5,
+            "completionChecks": 14,
+            "completionSuppressed": 10,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 4,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 7460,
+            "elapsedMs": 15462,
+            "internalContinuations": 0,
+            "handoffs": {
+              "host": 1
+            }
+          }
+        },
+        "met-v1": {
+          "id": "met-v1",
+          "expectedStages": 8,
+          "verifiedStages": 0,
+          "status": "no_progress",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 1,
+            "apiRequests": 2,
+            "apiResponses": 2,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": false,
+            "decisions": 2,
+            "executedActions": 1,
+            "reportsSelected": 0,
+            "filterChanges": 1,
+            "completionChecks": 2,
+            "completionSuppressed": 2,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 0,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 1445,
+            "elapsedMs": 2052,
+            "internalContinuations": 0,
+            "handoffs": {
+              "no_progress": 1
+            }
+          }
+        }
+      },
+      "notes": [
+        "Early development snapshot; retained failures. Before passive action settling and reviewed task contracts."
+      ]
+    },
+    {
+      "id": "regression-v2-b",
+      "sourceHashes": {
+        "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+        "skills/browser-use-with-jev/sidebar-observation.mjs": "a1ea25f89676e3db1075504b6f2ff7e5cf1f56c8ab5f2bf9d097824c75aa878a",
+        "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+        "skills/browser-use-with-jev/sidebar-client.mjs": "57ec89b263b864bc8af8ede16142a226381e10b9efc0a76440334447db1c3d8a",
+        "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+        "skills/browser-use-with-jev/sidebar-filter.mjs": "df075ec1f7fa326c1564e6ac58762667d0e842828cdc3ce4f69e406b0ad29284",
+        "skills/browser-use-with-jev/sidebar.mjs": "b526f44009b1d9fd9d8b5017cbca70cb505b193c6b6d2d02131cb1f037316938",
+        "skills/browser-use-with-jev/sidebar-dom.mjs": "086b5f794023ac8245092b6351a22d5183810e5455470904eb77b0eabc584080",
+        "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+        "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+        "skills/browser-use-with-jev/sidebar-environment.mjs": "b9fbf33be480b6e78fe223c579d330badf5458dddd5729efff2a0e6c73f70279",
+        "examples/public-site-goals.mjs": "a17c756bb2c64ae4e0a498321afdfaeaefaf9f6987723d05324174a64664a112",
+        "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b",
+        "examples/site-regression.mjs": "c22093f71859e1a5c220a628d26e5da3cf257b404c7a053bf85367cc3c4940e9",
+        "examples/site-suite.mjs": "66b62d031ed6d8709163531464558083ab3eede6f5673540e97ec720f39cd8d8"
+      },
+      "cases": {
+        "met-v1": {
+          "id": "met-v1",
+          "entry": "https://www.metmuseum.org/art/collection",
+          "backend": "dom-locators",
+          "expectedStages": 8,
+          "verifiedStages": 1,
+          "status": "host_required",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 2,
+            "apiRequests": 8,
+            "apiResponses": 8,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": false,
+            "decisions": 8,
+            "executedActions": 2,
+            "reportsSelected": 0,
+            "filterChanges": 4,
+            "completionChecks": 8,
+            "completionSuppressed": 7,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 1,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 4233,
+            "elapsedMs": 6744,
+            "internalContinuations": 0,
+            "handoffs": {
+              "host": 1
+            }
+          },
+          "stagesAttempted": [
+            {
+              "id": "met-search",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 16, Title: \"Results for \\\"\\\"van gogh\\\"\\\" - The Metropolitan Museum of Art\", URL: \"https://www.metmuseum.org/zh/art/collection/search?department=European+Paintings&q=%22van+gogh%22&searchField=ArtistCulture%20\"."
+            },
+            {
+              "id": "met-wheat",
+              "status": "host_required",
+              "handoff": "host",
+              "stateHeader": "Browser tab: 16, Title: \"Vincent van Gogh - Wheat Field with Cypresses - The Metropolitan Museum of Art\", URL: \"https://www.metmuseum.org/zh/art/collection/search/436535\"."
+            }
+          ]
+        },
+        "pypi-v2": {
+          "id": "pypi-v2",
+          "entry": "https://pypi.org/project/requests/",
+          "backend": "dom-locators",
+          "expectedStages": 7,
+          "verifiedStages": 5,
+          "status": "low_confidence",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 6,
+            "apiRequests": 15,
+            "apiResponses": 15,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": false,
+            "decisions": 15,
+            "executedActions": 4,
+            "reportsSelected": 0,
+            "filterChanges": 5,
+            "completionChecks": 15,
+            "completionSuppressed": 10,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 5,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 8522,
+            "elapsedMs": 12414,
+            "internalContinuations": 0,
+            "handoffs": {
+              "low_confidence": 1
+            }
+          },
+          "stagesAttempted": [
+            {
+              "id": "pypi2-overview",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 14, Title: \"requests · PyPI\", URL: \"https://pypi.org/project/requests/\"."
+            },
+            {
+              "id": "pypi2-history",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 14, Title: \"requests · PyPI\", URL: \"https://pypi.org/project/requests/#history\"."
+            },
+            {
+              "id": "pypi2-older",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 14, Title: \"requests · PyPI\", URL: \"https://pypi.org/project/requests/2.34.1/#files\"."
+            },
+            {
+              "id": "pypi2-back-release",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 14, Title: \"requests · PyPI\", URL: \"https://pypi.org/project/requests/#history\"."
+            },
+            {
+              "id": "pypi2-files",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 14, Title: \"requests · PyPI\", URL: \"https://pypi.org/project/requests/2.34.2/#files\"."
+            },
+            {
+              "id": "pypi2-maintainer",
+              "status": "low_confidence",
+              "handoff": "low_confidence",
+              "stateHeader": "Browser tab: 14, Title: \"requests · PyPI\", URL: \"https://pypi.org/project/requests/2.34.2/#files\"."
+            }
+          ]
+        },
+        "gutenberg-v1": {
+          "id": "gutenberg-v1",
+          "entry": "https://www.gutenberg.org/",
+          "backend": "dom-locators",
+          "expectedStages": 8,
+          "verifiedStages": 8,
+          "status": "verified",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 8,
+            "apiRequests": 23,
+            "apiResponses": 23,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": true,
+            "decisions": 23,
+            "executedActions": 9,
+            "reportsSelected": 0,
+            "filterChanges": 6,
+            "completionChecks": 23,
+            "completionSuppressed": 15,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 8,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 12894,
+            "elapsedMs": 18786,
+            "internalContinuations": 0,
+            "handoffs": {}
+          },
+          "stagesAttempted": [
+            {
+              "id": "pg-search",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 13, Title: \"Books: Frankenstein - Project Gutenberg\", URL: \"https://www.gutenberg.org/ebooks/search/?query=Frankenstein\"."
+            },
+            {
+              "id": "pg-bibliography",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 13, Title: \"Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley | Project Gutenberg\", URL: \"https://www.gutenberg.org/ebooks/84\"."
+            },
+            {
+              "id": "pg-author",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 13, Title: \"Books by Shelley, Mary Wollstonecraft - Project Gutenberg\", URL: \"https://www.gutenberg.org/ebooks/author/61\"."
+            },
+            {
+              "id": "pg-back-author",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 13, Title: \"Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley | Project Gutenberg\", URL: \"https://www.gutenberg.org/ebooks/84\"."
+            },
+            {
+              "id": "pg-read",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 13, Title: \"Frankenstein | Project Gutenberg\", URL: \"https://www.gutenberg.org/cache/epub/84/pg84-images.html\"."
+            },
+            {
+              "id": "pg-chapter",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 13, Title: \"Frankenstein | Project Gutenberg\", URL: \"https://www.gutenberg.org/cache/epub/84/pg84-images.html#chap01\"."
+            },
+            {
+              "id": "pg-back-chapter",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 13, Title: \"Frankenstein | Project Gutenberg\", URL: \"https://www.gutenberg.org/cache/epub/84/pg84-images.html\"."
+            },
+            {
+              "id": "pg-back-book",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 13, Title: \"Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley | Project Gutenberg\", URL: \"https://www.gutenberg.org/ebooks/84\"."
+            }
+          ]
+        },
+        "govuk-v2": {
+          "id": "govuk-v2",
+          "entry": "https://www.gov.uk/",
+          "backend": "dom-locators",
+          "expectedStages": 8,
+          "verifiedStages": 8,
+          "status": "verified",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 8,
+            "apiRequests": 20,
+            "apiResponses": 20,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": true,
+            "decisions": 20,
+            "executedActions": 7,
+            "reportsSelected": 0,
+            "filterChanges": 5,
+            "completionChecks": 20,
+            "completionSuppressed": 11,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 8,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 11115,
+            "elapsedMs": 14466,
+            "internalContinuations": 0,
+            "handoffs": {}
+          },
+          "stagesAttempted": [
+            {
+              "id": "gov2-cookies",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 15, Title: \"Welcome to GOV.UK\", URL: \"https://www.gov.uk/\"."
+            },
+            {
+              "id": "gov2-overview",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 15, Title: \"Apply online for a UK passport - GOV.UK\", URL: \"https://www.gov.uk/apply-renew-passport\"."
+            },
+            {
+              "id": "gov2-fees",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 15, Title: \"Passport fees - GOV.UK\", URL: \"https://www.gov.uk/passport-fees\"."
+            },
+            {
+              "id": "gov2-back-fees",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 15, Title: \"Apply online for a UK passport - GOV.UK\", URL: \"https://www.gov.uk/apply-renew-passport\"."
+            },
+            {
+              "id": "gov2-urgent",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 15, Title: \"Get a passport urgently - GOV.UK\", URL: \"https://www.gov.uk/get-a-passport-urgently\"."
+            },
+            {
+              "id": "gov2-back-urgent",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 15, Title: \"Apply online for a UK passport - GOV.UK\", URL: \"https://www.gov.uk/apply-renew-passport\"."
+            },
+            {
+              "id": "gov2-photos",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 15, Title: \"Get a passport photo: Digital photos - GOV.UK\", URL: \"https://www.gov.uk/photos-for-passports\"."
+            },
+            {
+              "id": "gov2-back-photos",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 15, Title: \"Apply online for a UK passport - GOV.UK\", URL: \"https://www.gov.uk/apply-renew-passport\"."
+            }
+          ]
+        },
+        "openlibrary-v1": {
+          "id": "openlibrary-v1",
+          "entry": "https://openlibrary.org/",
+          "backend": "dom-locators",
+          "expectedStages": 8,
+          "verifiedStages": 0,
+          "status": "blocked",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 0,
+            "apiRequests": 0,
+            "apiResponses": 0,
+            "apiSuccessRate": null,
+            "browserTaskVerified": false,
+            "decisions": 0,
+            "executedActions": 0,
+            "reportsSelected": 0,
+            "filterChanges": 0,
+            "completionChecks": 0,
+            "completionSuppressed": 0,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 1,
+              "events": [
+                {
+                  "category": "certificate",
+                  "retryable": false,
+                  "url": "https://openlibrary.org/",
+                  "attempt": 0,
+                  "action": "blocked"
+                }
+              ]
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 0,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 0,
+            "elapsedMs": 0,
+            "internalContinuations": 0,
+            "handoffs": {
+              "environment_certificate": 1
+            }
+          },
+          "stagesAttempted": [
+            {
+              "id": "ol-search",
+              "status": "blocked",
+              "handoff": "environment_certificate",
+              "error": "Browser certificate warning; recovery cannot bypass it"
+            }
+          ]
+        },
+        "govuk-v1": {
+          "id": "govuk-v1",
+          "entry": "https://www.gov.uk/",
+          "backend": "dom-locators",
+          "expectedStages": 8,
+          "verifiedStages": 2,
+          "status": "host_required",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 3,
+            "apiRequests": 9,
+            "apiResponses": 9,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": false,
+            "decisions": 9,
+            "executedActions": 1,
+            "reportsSelected": 0,
+            "filterChanges": 5,
+            "completionChecks": 9,
+            "completionSuppressed": 5,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 2,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 4561,
+            "elapsedMs": 5178,
+            "internalContinuations": 0,
+            "handoffs": {
+              "host": 1
+            }
+          },
+          "stagesAttempted": [
+            {
+              "id": "gov-cookies",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 15, Title: \"Welcome to GOV.UK\", URL: \"https://www.gov.uk/\"."
+            },
+            {
+              "id": "gov-overview",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 15, Title: \"Apply online for a UK passport - GOV.UK\", URL: \"https://www.gov.uk/apply-renew-passport\"."
+            },
+            {
+              "id": "gov-renew",
+              "status": "host_required",
+              "handoff": "host",
+              "stateHeader": "Browser tab: 15, Title: \"Apply online for a UK passport - GOV.UK\", URL: \"https://www.gov.uk/apply-renew-passport\"."
+            }
+          ]
+        },
+        "mdn-v1": {
+          "id": "mdn-v1",
+          "entry": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+          "backend": "native",
+          "expectedStages": 11,
+          "verifiedStages": 8,
+          "status": "low_confidence",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 9,
+            "apiRequests": 49,
+            "apiResponses": 49,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": false,
+            "decisions": 49,
+            "executedActions": 10,
+            "reportsSelected": 0,
+            "filterChanges": 12,
+            "completionChecks": 49,
+            "completionSuppressed": 41,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 8,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 25558,
+            "elapsedMs": 50435,
+            "internalContinuations": 0,
+            "handoffs": {
+              "low_confidence": 1
+            }
+          },
+          "stagesAttempted": [
+            {
+              "id": "mdn-v1-stage-1",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 5, Title: \"Array.prototype.map() - JavaScript | MDN\", URL: \"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map\"."
+            },
+            {
+              "id": "mdn-v1-stage-2",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 5, Title: \"Array.prototype.map() - JavaScript | MDN\", URL: \"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map\"."
+            },
+            {
+              "id": "mdn-v1-stage-3",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 5, Title: \"Array.prototype.filter() - JavaScript | MDN\", URL: \"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter\"."
+            },
+            {
+              "id": "mdn-v1-stage-4",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 5, Title: \"Array.prototype.filter() - JavaScript | MDN\", URL: \"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter\"."
+            },
+            {
+              "id": "mdn-v1-stage-5",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 5, Title: \"Array.prototype.reduce() - JavaScript | MDN\", URL: \"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce\"."
+            },
+            {
+              "id": "mdn-v1-stage-6",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 5, Title: \"Array.prototype.reduce() - JavaScript | MDN\", URL: \"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce\"."
+            },
+            {
+              "id": "mdn-v1-stage-7",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 5, Title: \"Array - JavaScript | MDN\", URL: \"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods\"."
+            },
+            {
+              "id": "mdn-v1-stage-8",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 5, Title: \"Array.prototype.reduce() - JavaScript | MDN\", URL: \"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce\"."
+            },
+            {
+              "id": "mdn-v1-stage-9",
+              "status": "low_confidence",
+              "handoff": "low_confidence",
+              "stateHeader": "Browser tab: 5, Title: \"Array.prototype.reduce() - JavaScript | MDN\", URL: \"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce\"."
+            }
+          ]
+        },
+        "python-v1": {
+          "id": "python-v1",
+          "entry": "https://docs.python.org/3/",
+          "backend": "native",
+          "expectedStages": 7,
+          "verifiedStages": 7,
+          "status": "verified",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 7,
+            "apiRequests": 22,
+            "apiResponses": 22,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": true,
+            "decisions": 22,
+            "executedActions": 8,
+            "reportsSelected": 0,
+            "filterChanges": 7,
+            "completionChecks": 22,
+            "completionSuppressed": 13,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 7,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 13186,
+            "elapsedMs": 30972,
+            "internalContinuations": 0,
+            "handoffs": {}
+          },
+          "stagesAttempted": [
+            {
+              "id": "python-v1-stage-1",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 6, Title: \"Search — Python 3.15.2 documentation\", URL: \"https://docs.python.org/3/search.html?q=functools\"."
+            },
+            {
+              "id": "python-v1-stage-2",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 6, Title: \"functools — Higher-order functions and operations on callable objects — Python 3.15.2 documentation\", URL: \"https://docs.python.org/3/library/functools.html\"."
+            },
+            {
+              "id": "python-v1-stage-3",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 6, Title: \"itertools — Functions creating iterators for efficient looping — Python 3.15.2 documentation\", URL: \"https://docs.python.org/3/library/itertools.html#itertools.accumulate\"."
+            },
+            {
+              "id": "python-v1-stage-4",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 6, Title: \"functools — Higher-order functions and operations on callable objects — Python 3.15.2 documentation\", URL: \"https://docs.python.org/3/library/functools.html\"."
+            },
+            {
+              "id": "python-v1-stage-5",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 6, Title: \"Programming FAQ — Python 3.15.2 documentation\", URL: \"https://docs.python.org/3/faq/programming.html#faq-cache-method-calls\"."
+            },
+            {
+              "id": "python-v1-stage-6",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 6, Title: \"functools — Higher-order functions and operations on callable objects — Python 3.15.2 documentation\", URL: \"https://docs.python.org/3/library/functools.html\"."
+            },
+            {
+              "id": "python-v1-stage-7",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 6, Title: \"Glossary — Python 3.15.2 documentation\", URL: \"https://docs.python.org/3/glossary.html#term-hashable\"."
+            }
+          ]
+        },
+        "wikipedia-v1": {
+          "id": "wikipedia-v1",
+          "entry": "https://en.wikipedia.org/wiki/Main_Page",
+          "backend": "native",
+          "expectedStages": 7,
+          "verifiedStages": 7,
+          "status": "verified",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 7,
+            "apiRequests": 22,
+            "apiResponses": 22,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": true,
+            "decisions": 22,
+            "executedActions": 8,
+            "reportsSelected": 0,
+            "filterChanges": 6,
+            "completionChecks": 22,
+            "completionSuppressed": 15,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 7,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 16053,
+            "elapsedMs": 57543,
+            "internalContinuations": 0,
+            "handoffs": {}
+          },
+          "stagesAttempted": [
+            {
+              "id": "wikipedia-v1-stage-1",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 7, Title: \"Ada Lovelace - Wikipedia\", URL: \"https://en.wikipedia.org/wiki/Ada_Lovelace\"."
+            },
+            {
+              "id": "wikipedia-v1-stage-2",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 7, Title: \"Analytical engine - Wikipedia\", URL: \"https://en.wikipedia.org/wiki/Analytical_engine\"."
+            },
+            {
+              "id": "wikipedia-v1-stage-3",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 7, Title: \"Charles Babbage - Wikipedia\", URL: \"https://en.wikipedia.org/wiki/Charles_Babbage\"."
+            },
+            {
+              "id": "wikipedia-v1-stage-4",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 7, Title: \"Analytical engine - Wikipedia\", URL: \"https://en.wikipedia.org/wiki/Analytical_engine\"."
+            },
+            {
+              "id": "wikipedia-v1-stage-5",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 7, Title: \"Ada Lovelace - Wikipedia\", URL: \"https://en.wikipedia.org/wiki/Ada_Lovelace\"."
+            },
+            {
+              "id": "wikipedia-v1-stage-6",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 7, Title: \"Lord Byron - Wikipedia\", URL: \"https://en.wikipedia.org/wiki/Lord_Byron\"."
+            },
+            {
+              "id": "wikipedia-v1-stage-7",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 7, Title: \"Ada Lovelace - Wikipedia\", URL: \"https://en.wikipedia.org/wiki/Ada_Lovelace\"."
+            }
+          ]
+        },
+        "github-v1": {
+          "id": "github-v1",
+          "entry": "https://github.com/python/cpython",
+          "backend": "native",
+          "expectedStages": 8,
+          "verifiedStages": 8,
+          "status": "verified",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 8,
+            "apiRequests": 24,
+            "apiResponses": 24,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": true,
+            "decisions": 24,
+            "executedActions": 8,
+            "reportsSelected": 0,
+            "filterChanges": 7,
+            "completionChecks": 24,
+            "completionSuppressed": 16,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 8,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 17076,
+            "elapsedMs": 71369,
+            "internalContinuations": 0,
+            "handoffs": {}
+          },
+          "stagesAttempted": [
+            {
+              "id": "github-v1-stage-1",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 8, Title: \"python/cpython: The Python programming language\", URL: \"https://github.com/python/cpython/blob/main/README.rst\"."
+            },
+            {
+              "id": "github-v1-stage-2",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 8, Title: \"python/cpython: The Python programming language\", URL: \"https://github.com/python/cpython\"."
+            },
+            {
+              "id": "github-v1-stage-3",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 8, Title: \"cpython/Lib at main · python/cpython\", URL: \"https://github.com/python/cpython/tree/main/Lib\"."
+            },
+            {
+              "id": "github-v1-stage-4",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 8, Title: \"cpython/Lib/textwrap.py at main · python/cpython\", URL: \"https://github.com/python/cpython/blob/main/Lib/textwrap.py\"."
+            },
+            {
+              "id": "github-v1-stage-5",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 8, Title: \"cpython/Lib at main · python/cpython\", URL: \"https://github.com/python/cpython/tree/main/Lib\"."
+            },
+            {
+              "id": "github-v1-stage-6",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 8, Title: \"python/cpython: The Python programming language\", URL: \"https://github.com/python/cpython\"."
+            },
+            {
+              "id": "github-v1-stage-7",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 8, Title: \"cpython/LICENSE at main · python/cpython\", URL: \"https://github.com/python/cpython/blob/main/LICENSE\"."
+            },
+            {
+              "id": "github-v1-stage-8",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 8, Title: \"python/cpython: The Python programming language\", URL: \"https://github.com/python/cpython\"."
+            }
+          ]
+        },
+        "rust-v1": {
+          "id": "rust-v1",
+          "entry": "https://doc.rust-lang.org/std/",
+          "backend": "dom-locators",
+          "expectedStages": 13,
+          "verifiedStages": 13,
+          "status": "verified",
+          "metrics": {
+            "backend": "codex-sidebar",
+            "runs": 13,
+            "apiRequests": 36,
+            "apiResponses": 36,
+            "apiSuccessRate": 1,
+            "browserTaskVerified": true,
+            "decisions": 36,
+            "executedActions": 13,
+            "reportsSelected": 0,
+            "filterChanges": 10,
+            "completionChecks": 36,
+            "completionSuppressed": 23,
+            "environment": {
+              "reloads": 0,
+              "recovered": 0,
+              "blocks": 0,
+              "events": []
+            },
+            "hostActions": 0,
+            "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+            "verificationAccepted": 13,
+            "verificationRejected": 0,
+            "failedDecisions": 0,
+            "apiMs": 20708,
+            "elapsedMs": 25240,
+            "internalContinuations": 0,
+            "handoffs": {}
+          },
+          "stagesAttempted": [
+            {
+              "id": "rust-v1-stage-1",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"\\\"\\\" Search - Rust\", URL: \"https://doc.rust-lang.org/std/?search=\"."
+            },
+            {
+              "id": "rust-v1-stage-2",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"\\\"std::env\\\" Search - Rust\", URL: \"https://doc.rust-lang.org/std/?search=std%3A%3Aenv\"."
+            },
+            {
+              "id": "rust-v1-stage-3",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/index.html\"."
+            },
+            {
+              "id": "rust-v1-stage-4",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"var in std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/fn.var.html\"."
+            },
+            {
+              "id": "rust-v1-stage-5",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"VarError in std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/enum.VarError.html\"."
+            },
+            {
+              "id": "rust-v1-stage-6",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"var in std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/fn.var.html\"."
+            },
+            {
+              "id": "rust-v1-stage-7",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/index.html\"."
+            },
+            {
+              "id": "rust-v1-stage-8",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"args in std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/fn.args.html\"."
+            },
+            {
+              "id": "rust-v1-stage-9",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"Args in std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/struct.Args.html\"."
+            },
+            {
+              "id": "rust-v1-stage-10",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"args in std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/fn.args.html\"."
+            },
+            {
+              "id": "rust-v1-stage-11",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/index.html\"."
+            },
+            {
+              "id": "rust-v1-stage-12",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"current_dir in std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/fn.current_dir.html\"."
+            },
+            {
+              "id": "rust-v1-stage-13",
+              "status": "verified",
+              "handoff": null,
+              "stateHeader": "Browser tab: 11, Title: \"std::env - Rust\", URL: \"https://doc.rust-lang.org/std/env/index.html\"."
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Native AX for the four original native development cases; DOM locator backend for the remaining cases.",
+        "GOV.UK v2 and PyPI v2 are reviewed task contracts; original v1 results remain separate.",
+        "Gutenberg 504 did not recur; live pass is not evidence that retry recovered an actual 504.",
+        "GitHub used an existing signed-in browser profile on public repository pages; no login/account action.",
+        "The final holdout snapshot differs from B in environment checkpoint localization and registry review metadata only; core session/filter/client/DOM files are byte-identical."
+      ]
+    }
+  ]
+}

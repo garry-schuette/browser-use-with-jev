@@ -116,7 +116,7 @@ test('retry and stale decisions stay inside the runner; observation failure stop
     calls++;
     if (calls === 1) throw new Error('private transport detail');
     const body = JSON.parse(options.body);
-    if (calls === 2) tab.state += '\n  9 text Loading complete';
+    if (calls === 2) tab.state = tab.state.replace('ID: open', 'ID: hydrated-open');
     return choiceResponse(body, 'a0');
   });
   const session = createSession(tab, await config());

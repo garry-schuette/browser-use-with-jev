@@ -1,0 +1,22 @@
+// Standalone action experiment. Does not import or register in the developing regression set.
+export const domains=['Project launch','Inventory intake','Workshop scheduling','Support triage','Document review'];
+const inputs=(name,note,extra=[])=>[{op:'input',name:'Record name',value:name},{op:'input',name:'Notes',value:note},...extra];
+function step(id,goal,controls,check){return {id,task:{goal,controls,policy:{click:true}},verify:f=>({accepted:check(f),reason:check(f)?'Complete action evidence present':'Required persisted operation is missing; finish the stated operations.',evidence:f})}}
+const event=(f,op,name,fragment='')=>f.includes(`"op":"${op}"`)&&f.includes(`"name":"${name}"`)&&(!fragment||f.includes(fragment));
+export function definitions(round,attempt='initial'){
+return domains.map((domain,i)=>{const name=['Orion launch','Sensor intake','Autumn workshop','Navigation ticket','Release handbook'][i]+` R${round}`;const note=['Owners assigned','Inspect seals','Room confirmed','Reproduction checked','Review complete'][i];
+const id=`r${round}-case${i+1}-${attempt}`;return {id,domain,name,round,entry:`http://127.0.0.1:8876/?case=${id}&round=${round}&domain=${encodeURIComponent(domain)}`,stages(){
+if(round===1)return [step('create',`Create a new record named ${name} with Notes ${note}. Check Ready for review, save it and verify its saved details. Do not alter Alpha or Beta.`,inputs(name,note),f=>event(f,'create',name)&&f.includes('"approved":true')),
+step('revise',`Edit ${name}; replace Notes with ${note} — verified. Save and remain on its details.`,[{op:'input',name:'Notes',value:note+' — verified'}],f=>event(f,'edit',name)&&f.includes(note+' — verified'))];
+if(round===2)return [step('prioritize',`Open Alpha and edit it: rename it ${name}, change Notes to ${note}, choose the Urgent priority radio option, then Save. Preserve Beta until the next stage.`,inputs(name,note),f=>event(f,'edit','Alpha')&&f.includes('"priority":"Urgent"')&&f.includes(name)),
+step('archive',`Open Beta from Records and archive it. Verify the archive operation for Beta. Keep ${name} active.`,[],f=>event(f,'archive','Beta')),
+step('return',`Return through Records and open ${name}; verify its details contain Urgent priority and the new notes.`,[],f=>f.includes('Record details: '+name)&&f.includes(note)&&f.includes('Urgent'))];
+if(round===3)return [step('categorize',`Create ${name} with Notes ${note}. Select Research from the Category native dropdown and save it.`,inputs(name,note,[{op:'select',option:'Research'}]),f=>event(f,'create',name)&&f.includes('"category":"Research"')),
+step('link',`From ${name}'s details choose Link record, link to Alpha, then return to ${name}'s details. Verify its related record is Alpha.`,[],f=>event(f,'link',name)&&f.includes('"target":"Alpha"')&&f.includes('Record details: '+name))];
+if(round===4)return [step('quantity',`Open Alpha, edit its Notes to ${note} and its numeric Units field to ${i+3}. Save it. Keep its name Alpha.`,[{op:'input',name:'Notes',value:note},{op:'input',name:'Units',value:String(i+3)}],f=>event(f,'edit','Alpha')&&f.includes(`"amount":"${i+3}"`)),
+step('bulk',`Open Bulk update. Select both Alpha and Beta using their checkboxes; click Mark selected urgent once. Verify the saved bulk operation contains both records.`,[],f=>event(f,'bulk','Alpha')&&f.includes('"names":["Alpha","Beta"]')),
+step('inspect',`Return to Records and open Alpha. Verify its saved Urgent priority, Notes ${note}, and Units ${i+3}.`,[],f=>f.includes('Record details: Alpha')&&f.includes(note)&&f.includes('Urgent'))];
+return [step('inline',`Open Alpha. Use its Quick notes form on the details page, leaving the Unrelated Beta form unchanged: replace Notes with ${note}, switch Ready for review on, and click the Save belonging to Quick notes. Do not use Edit record.`,[{op:'input',name:'Notes',value:note,within:{role:'form',name:'Quick notes'}}],f=>event(f,'edit','Alpha')&&f.includes('"approved":true')&&f.includes(note)),
+step('restore',`Archive Alpha, then open Archive and restore Alpha. Return to Records and open Alpha again. Verify both archive and restore operations, its approved state and saved notes; Beta must be unchanged.`,[],f=>event(f,'archive','Alpha')&&event(f,'restore','Alpha')&&f.includes('Record details: Alpha'))];
+}}})}
+export const manifest=Array.from({length:5},(_,i)=>definitions(i+1)).flat().map(d=>({id:d.id,entry:d.entry,stages:d.stages().map(s=>({id:s.id,task:s.task}))}));

@@ -31,6 +31,37 @@ continues across bounded stages only after each fresh verdict is accepted. Tab
 handoff/deliverable marks preserve the page across turns; final verification
 remains with Codex.
 
+Native dropdown selection is an ordinary Jev candidate (`op: 'select'`). `sidebar-select.mjs`
+parses observed popup options, requires a unique enabled exact match, refreshes
+indices after opening and checks the selected value. Already selected values
+disappear from the candidate pool. Each chosen select logs both underlying
+clicks in `nativeActions`.
+
+Goal completion can also be a structured report candidate. A host-defined
+`reportProvider(state)` supplies exhaustive `{id, description, data}` alternatives
+from the observed state. The runner validates their identities and finite JSON
+payloads before any API request. Jev chooses the report; the runner hands its
+data and confidence to `verify(freshState, {report, decision})` inside the same
+call. Report selection does not execute a browser mutation or establish success.
+Acceptance requires fresh evidence and independent task-specific checks.
+Premature VERIFY has no selected report and can be rejected by that verifier.
+
+`sidebar-table.mjs` implements strict header-driven extraction across domains,
+including reordered columns and typed values. It rejects empty, malformed or
+ambiguous tables rather than silently dropping candidates. Domain schemas,
+route checks and numerical acceptance rules live in caller task recipes; the
+runner and extractors contain no flight-specific routes or result values.
+The inventory and flight regressions exercise the same select/report contract.
+
+`runPlan` defaults to one 45000 ms wall-clock budget shared by all stages; callers
+can set `maxMs:20000`. The budget covers candidate extraction, decisions, stage
+construction and asynchronous verification. Deadline checks prevent new model
+requests/actions after expiry and prevent late acceptance. Browser operations
+already in flight cannot be forcibly cancelled; their eventual return may be
+after the deadline, with a blocked result. `wallMs` and `withinBudget` expose
+this distinction. Entry-page navigation and environment setup need explicit
+caller timing when reporting a full task rather than plan-only latency.
+
 The runner counts only handoffs actually returned to Codex; internal step/time
 continuations are tracked separately. Jev can choose VERIFY, HOST or WAIT when
 the page has no remaining action candidates. To bound long sessions without
@@ -55,9 +86,83 @@ Use it with normally approved network access to distinguish restricted-runtime
 DNS failures from provider failures before starting or resuming real work.
 Its request/response counts are diagnostics, separate from session metrics.
 
-Sidebar routing is flat (252 actions plus three handoffs), with a 40000-character
-complete-request budget. Large pools/context hand back without truncation. It does
-not reuse the Python tool registry, upstream memory, or hierarchical router.
+Both backends call `src/browser_use_with_jev/shared_core/prepare.mjs` for structured
+evidence projection and choice planning. CUA imports the pure JavaScript module;
+Python uses one persistent, bounded stdio data worker via `shared.py`. The worker
+does not call browsers, models, credentials or a network endpoint. The Node modules
+ship inside the Python wheel. No second Python routing algorithm remains.
+
+The sidebar preserves a flat transport (252 actions plus three handoffs) and a
+40000-character complete-request budget. The default focused filter offers operation
+focus, widening and action/evidence paging instead of discarding candidates;
+`filter: false` selects flat presentation. Python's default
+`python-v1` retains exhaustive groups and speculative operation/target requests;
+`hybrid-v1` adds the shared layered views. Full upstream messages remain intact,
+including when the projected candidate/evidence view is narrower. Native action
+bindings, target rechecks, tool registries, memory and execution remain backend-owned.
+See [implementation and regression scope](shared-core-implementation.md).
+
+An explicit `contextScope` remains a hard AX-observation boundary across all
+levels. Multiline payloads cannot terminate its subtree. Same-name discovery
+actions use distinct observed identities rather than first-match resolution.
+On unrelated page churn, execution checks the full observed target identity,
+attributes and nearby editable controls; changed targets/values still prevent
+execution. Navigation memory records only this session's observed pages and
+annotates Back choices with a provisional prior page, followed by fresh checks.
+
+Requests identify the current run, initial page and actual actions/results in
+that run. Transport/probability audit fields are excluded from model history,
+which remains bounded and summarized; full history stays in private logs.
+Optional `verificationRetries` preserves the original goal and complete predicate,
+adds verifier feedback and consumes the same remaining step/time budgets.
+Default verification still requires snapshot equality. Optional predicate
+stability repeats the complete verifier against a second fresh full observation
+when incidental page content changes, discarding the first verdict. No routing
+decision alone establishes browser-task success.
+
+Observation and execution adapters remain separate from filtering.
+`sidebar-observation.mjs` can supply read-only DOM evidence after native AX
+availability failure on the same tab; permission, interruption and disconnect
+errors never activate it. DOM-derived controls stay unavailable to the native
+executor. An explicitly selected `sidebar-dom.mjs` backend instead uses documented
+CUA role/name locators. Its indices identify DOM observations, never native AX
+targets. Duplicate links have distinct model-visible identities; dispatch checks
+the complete same-role/name group, locator count, order and every observed href
+before mapping the selected ordinal. Duplicate inputs remain unavailable by default;
+unsupported controls remain unavailable. Bounded observation retries require stable URL/title across
+each snapshot; persistent churn stops. Both adapters reuse the authorized tab
+and the same filter, confidence and independent-verification rules.
+
+Unavailable unnamed-node metadata is parsed separately from display names.
+The DOM backend supports checked named inactive tabs and text-editable comboboxes;
+selected tabs and native select elements do not become redundant/text-input actions.
+Optional passive action settling observes delayed client-side changes within the
+existing deadline without repeating clicks.
+
+Optional `completionGuard` uses the host's complete, pure verifier as a precheck.
+A negative verdict removes VERIFY from the actual typed Choice schema and gives
+its unmet-condition reason; HOST and permitted actions remain. Positive prechecks
+are not accepted outcomes. VERIFY/report selection still requires fresh final
+verification. Precheck and suppression metrics are separate from acceptance.
+
+`sidebar-environment.mjs` is a separate availability boundary before inference.
+It classifies compact transient HTTP/browser error pages, trust warnings,
+checkpoints and permanent failures. Only an explicit safe read-only navigation
+contract enables bounded reload/backoff; exhausted attempts are audited separately
+from model/host actions. Cancellation and allowed origins apply during recovery.
+It neither changes provider/configuration nor bypasses access/trust barriers.
+Deterministic injected failures cover retry recovery/exhaustion and no-retry cases.
+The hardened policy additionally caps total retries, shares budgets across
+fragments, serializes recovery reads and re-observes after backoff before reload.
+Possible submissions disarm replay. 429, trust/access barriers and unobservable
+transport failures stop instead of short-interval retries. DOM Enter is consumed
+before dispatch so an uncertain outcome cannot be submitted twice automatically.
+
+Task contracts and result ledgers are versioned independently of this engine.
+The regression catalogue includes both successful and failed historical tasks,
+retains reviewed specs under new IDs, and promotes evaluated holdouts for future
+regression only. The suite freezes code/spec hashes and stops on returned handoffs;
+the offline ledger audit checks totals and immutable original task files.
 Session metrics/logs label their backend; API timing in queue mode includes local
 queue overhead. This backend's Node tests and real CUA verification are separate
 from the Python suite. See [sidebar verification](sidebar-verification.md).
@@ -160,6 +265,24 @@ for mutually untrusted local processes. It does not persist a resumable browser
 worker across process death.
 
 ## Next validation milestones
+
+The concurrent sidebar evaluation runner in `examples/parallel-site-suite.mjs`
+uses a distinct tab, session and transport per task. Each `wait` awaits concurrent
+bounded per-case runners, while stages remain ordered within a case. Failures
+terminate only that case, cancellation stops the suite, and immutable private
+checkpoints/final logs preserve partial results. Independent source snapshots
+prevent edits or module-cache reuse from changing a measured round. No browser
+work occurs after CUA returns. This is checkpointed automation, not an unattended
+daemon or a comparative performance benchmark.
+
+The DOM backend optionally supports repeated text/search inputs and buttons.
+It checks complete role/name groups, ancestry, values, count and selected ordinal;
+duplicate inputs/buttons remain excluded by default. Enter retains the selected
+input ordinal and validates the complete group before its single dispatch.
+Inline and direct-child-text input values are both retained. Own adapter-only
+unavailability no longer propagates to independently executable descendants;
+actual disabled branches still propagate. Same-name submit labels identify their
+observed form scope and filled/empty fields without exposing literals in labels.
 
 - Local browser fixtures: input, dropdown, pagination, tab switch, upload,
   extraction and a custom tool, including failures after action execution.

@@ -1,0 +1,462 @@
+{
+  "schemaVersion": "1.0-draft",
+  "frame": {
+    "task": {
+      "runId": "run-1",
+      "revision": "task-v1",
+      "goal": "Search for camera and report stock availability.",
+      "constraints": [
+        "Use the product form, not the footer search."
+      ],
+      "memoryBlocks": [],
+      "acceptanceRef": "acceptance:camera-stock-v1"
+    },
+    "observation": {
+      "id": "obs-1",
+      "backend": "browser-use",
+      "sessionId": "session-1",
+      "tabId": "tab-main",
+      "sourceRef": "browser-use-raw:obs-1",
+      "tabs": [
+        {
+          "id": "tab-main",
+          "url": "https://example.org/products",
+          "title": "Products"
+        }
+      ],
+      "documents": [
+        {
+          "id": "doc-main",
+          "tabId": "tab-main",
+          "parentId": null,
+          "url": "https://example.org/products",
+          "title": "Products"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "n-form",
+          "documentId": "doc-main",
+          "parentId": null,
+          "role": "form",
+          "name": "Products",
+          "state": {},
+          "evidenceIds": [
+            "e-form"
+          ]
+        },
+        {
+          "id": "n-query",
+          "documentId": "doc-main",
+          "parentId": "n-form",
+          "role": "textbox",
+          "name": "Query",
+          "state": {
+            "disabled": false,
+            "value": "camera"
+          },
+          "evidenceIds": [
+            "e-query"
+          ]
+        },
+        {
+          "id": "n-submit",
+          "documentId": "doc-main",
+          "parentId": "n-form",
+          "role": "button",
+          "name": "Search",
+          "state": {
+            "disabled": false
+          },
+          "evidenceIds": [
+            "e-submit"
+          ]
+        },
+        {
+          "id": "n-footer",
+          "documentId": "doc-main",
+          "parentId": null,
+          "role": "button",
+          "name": "Search",
+          "state": {
+            "disabled": false
+          },
+          "evidenceIds": [
+            "e-footer"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "e-form",
+          "documentId": "doc-main",
+          "nodeIds": [
+            "n-form"
+          ],
+          "kind": "heading",
+          "text": "Search products",
+          "order": 0
+        },
+        {
+          "id": "e-query",
+          "documentId": "doc-main",
+          "nodeIds": [
+            "n-query"
+          ],
+          "kind": "control",
+          "text": "Query 🔎: camera",
+          "order": 1
+        },
+        {
+          "id": "e-submit",
+          "documentId": "doc-main",
+          "nodeIds": [
+            "n-submit"
+          ],
+          "kind": "control",
+          "text": "Search in product form",
+          "order": 2
+        },
+        {
+          "id": "e-footer",
+          "documentId": "doc-main",
+          "nodeIds": [
+            "n-footer"
+          ],
+          "kind": "control",
+          "text": "Search in footer",
+          "order": 3
+        },
+        {
+          "id": "e-result",
+          "documentId": "doc-main",
+          "nodeIds": [],
+          "kind": "status",
+          "text": "Result: camera, in stock",
+          "order": 4
+        }
+      ],
+      "coverage": {
+        "scopeId": "scope-products",
+        "completeness": "complete_for_scope"
+      }
+    },
+    "candidateSet": {
+      "id": "pool-1",
+      "observationId": "obs-1",
+      "candidates": [
+        {
+          "id": "c-input",
+          "kind": "handoff",
+          "label": "Ask host to enter text in product Query",
+          "operation": "input",
+          "terms": [
+            "Enter host-provided text in product Query"
+          ],
+          "evidenceIds": [
+            "e-query"
+          ],
+          "target": {
+            "kind": "node",
+            "id": "n-query"
+          },
+          "reason": "text_input"
+        },
+        {
+          "id": "c-submit",
+          "kind": "action",
+          "label": "Search in product form",
+          "operation": "click",
+          "terms": [
+            "Search in product form"
+          ],
+          "evidenceIds": [
+            "e-submit"
+          ],
+          "target": {
+            "kind": "node",
+            "id": "n-submit"
+          },
+          "bindingRef": "binding:c-submit",
+          "guard": {
+            "mode": "strict_observation",
+            "dependencyNodeIds": []
+          }
+        },
+        {
+          "id": "c-footer",
+          "kind": "action",
+          "label": "Search in footer",
+          "operation": "click",
+          "terms": [
+            "Search in footer"
+          ],
+          "evidenceIds": [
+            "e-footer"
+          ],
+          "target": {
+            "kind": "node",
+            "id": "n-footer"
+          },
+          "bindingRef": "binding:c-footer",
+          "guard": {
+            "mode": "strict_observation",
+            "dependencyNodeIds": []
+          }
+        }
+      ]
+    },
+    "policy": {
+      "profile": "python-v1",
+      "minConfidence": 0.65
+    },
+    "budget": {
+      "remainingMs": 20000,
+      "remainingActions": 8,
+      "remainingRequests": 12,
+      "request": {
+        "maxSize": 40000,
+        "unit": "unicode_code_points",
+        "maxChoicesPerQuestion": 128,
+        "maxQuestions": 8
+      }
+    }
+  },
+  "plan": {
+    "id": "decision-1",
+    "basis": {
+      "runId": "run-1",
+      "taskRevision": "task-v1",
+      "observationId": "obs-1",
+      "candidateSetId": "pool-1"
+    },
+    "view": {
+      "candidateIds": [
+        "c-input",
+        "c-submit",
+        "c-footer"
+      ],
+      "evidence": [
+        {
+          "evidenceId": "e-form",
+          "startUtf16": 0,
+          "endUtf16": 15
+        },
+        {
+          "evidenceId": "e-query",
+          "startUtf16": 0,
+          "endUtf16": 16
+        },
+        {
+          "evidenceId": "e-submit",
+          "startUtf16": 0,
+          "endUtf16": 22
+        },
+        {
+          "evidenceId": "e-footer",
+          "startUtf16": 0,
+          "endUtf16": 16
+        },
+        {
+          "evidenceId": "e-result",
+          "startUtf16": 0,
+          "endUtf16": 24
+        }
+      ],
+      "omittedCandidateIds": [],
+      "omittedEvidenceIds": [],
+      "cursor": {
+        "level": "off",
+        "operation": null,
+        "actionPage": 0,
+        "evidencePage": 0,
+        "groupId": null
+      }
+    },
+    "groups": [
+      {
+        "id": "g-click",
+        "candidateIds": [
+          "c-submit",
+          "c-footer"
+        ]
+      },
+      {
+        "id": "g-input",
+        "candidateIds": [
+          "c-input"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "operation",
+        "instructions": "Choose the next operation.",
+        "options": [
+          {
+            "id": "click",
+            "label": "Choose a click target",
+            "target": {
+              "kind": "group",
+              "groupId": "g-click"
+            }
+          },
+          {
+            "id": "input",
+            "label": "Choose an input target",
+            "target": {
+              "kind": "group",
+              "groupId": "g-input"
+            }
+          },
+          {
+            "id": "HOST",
+            "label": "Ask host",
+            "target": {
+              "kind": "host",
+              "reason": "uncertainty"
+            }
+          }
+        ]
+      },
+      {
+        "id": "click-target",
+        "instructions": "Assuming click was chosen, choose a target.",
+        "when": {
+          "questionId": "operation",
+          "optionId": "click"
+        },
+        "options": [
+          {
+            "id": "o-c-submit",
+            "label": "Search in product form",
+            "target": {
+              "kind": "candidate",
+              "candidateId": "c-submit"
+            }
+          },
+          {
+            "id": "o-c-footer",
+            "label": "Search in footer",
+            "target": {
+              "kind": "candidate",
+              "candidateId": "c-footer"
+            }
+          },
+          {
+            "id": "HOST",
+            "label": "Ask host",
+            "target": {
+              "kind": "host",
+              "reason": "unsupported_or_uncertain"
+            }
+          },
+          {
+            "id": "VERIFY",
+            "label": "Request independent verification",
+            "target": {
+              "kind": "verify"
+            }
+          }
+        ]
+      },
+      {
+        "id": "input-target",
+        "instructions": "Assuming input was chosen, choose a target.",
+        "when": {
+          "questionId": "operation",
+          "optionId": "input"
+        },
+        "options": [
+          {
+            "id": "o-c-input",
+            "label": "Ask host to enter text in product Query",
+            "target": {
+              "kind": "candidate",
+              "candidateId": "c-input"
+            }
+          },
+          {
+            "id": "HOST",
+            "label": "Ask host",
+            "target": {
+              "kind": "host",
+              "reason": "unsupported_or_uncertain"
+            }
+          },
+          {
+            "id": "VERIFY",
+            "label": "Request independent verification",
+            "target": {
+              "kind": "verify"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "response": {
+    "decisionId": "decision-1",
+    "answers": [
+      {
+        "questionId": "operation",
+        "optionId": "click",
+        "confidence": 0.99,
+        "probabilities": {
+          "click": 1.0,
+          "input": 0.0,
+          "HOST": 0.0
+        }
+      },
+      {
+        "questionId": "click-target",
+        "optionId": "o-c-submit",
+        "confidence": 0.99,
+        "probabilities": {
+          "o-c-submit": 1.0,
+          "o-c-footer": 0.0,
+          "HOST": 0.0,
+          "VERIFY": 0.0
+        }
+      },
+      {
+        "questionId": "input-target",
+        "optionId": "HOST",
+        "confidence": 0.1,
+        "probabilities": {
+          "o-c-input": 0.0,
+          "HOST": 1.0,
+          "VERIFY": 0.0
+        }
+      }
+    ]
+  },
+  "guard": {
+    "dispatchId": "dispatch-1",
+    "decisionId": "decision-1",
+    "candidateId": "c-submit",
+    "basis": {
+      "runId": "run-1",
+      "taskRevision": "task-v1",
+      "observationId": "obs-1",
+      "candidateSetId": "pool-1"
+    },
+    "freshObservationId": "obs-2",
+    "verdict": "pass"
+  },
+  "execution": {
+    "dispatchId": "dispatch-1",
+    "decisionId": "decision-1",
+    "candidateId": "c-submit",
+    "basis": {
+      "runId": "run-1",
+      "taskRevision": "task-v1",
+      "observationId": "obs-1",
+      "candidateSetId": "pool-1"
+    },
+    "dispatch": "sent",
+    "toolOutcome": "ok",
+    "effect": "observed",
+    "afterObservationId": "obs-3"
+  }
+}

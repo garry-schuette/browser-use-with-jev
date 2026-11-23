@@ -1,0 +1,252 @@
+{
+  "version": "holdout-v1",
+  "date": "2026-11-10",
+  "model": "jev-1.14.0",
+  "protocol": {
+    "version": "holdout-v1",
+    "backend": "dom-locators",
+    "minConfidence": 0.65,
+    "filter": {
+      "level": "focused",
+      "autoFallback": true
+    },
+    "verificationRetries": 2,
+    "verificationStability": "predicate",
+    "maxSteps": 30,
+    "planBudgetMs": 45000,
+    "stopOnFirstHandoff": true,
+    "algorithmChangesAllowed": false,
+    "replacementTasksAllowed": false
+  },
+  "sourceHashes": {
+    "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+    "skills/browser-use-with-jev/sidebar-observation.mjs": "70d29b3d6f0dfa3a032af108e6e92b14cdbf2cb1629db6e9afab649bca0fdf8d",
+    "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+    "skills/browser-use-with-jev/sidebar-client.mjs": "cce1e7189882e4b243bd5c493f30a60485a139cccb4df420ca8a8e1bb6ee5ce2",
+    "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+    "skills/browser-use-with-jev/sidebar-filter.mjs": "1d9c7b5e7188656a5f17e758f8fc1eb3d8c5315c01166fb0ff1e495813459813",
+    "skills/browser-use-with-jev/sidebar.mjs": "1e3291c9bd270f32dd068853bd84a13e9201d47aba56c0055dcfdb64d3e30fd5",
+    "skills/browser-use-with-jev/sidebar-dom.mjs": "5a9b439c3f7988c30f7f5d7ad3fe2abbcf5d3a25f2c0bfda91a97fa81206bdbf",
+    "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+    "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+    "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b"
+  },
+  "summary": {
+    "fullyVerifiedTasks": 0,
+    "totalTasks": 5,
+    "verifiedStages": 5,
+    "plannedStages": 39,
+    "apiRequests": 30,
+    "apiResponses": 30,
+    "executedActions": 6,
+    "hostActionsDuringMeasuredRuns": 0
+  },
+  "cases": {
+    "openlibrary": {
+      "entry": "https://openlibrary.org/",
+      "plannedStages": 8,
+      "verifiedStages": 0,
+      "status": "entry_blocked",
+      "attribution": "browser_trust",
+      "observation": "ERR_CERT_COMMON_NAME_INVALID at entry; not bypassed.",
+      "metrics": null,
+      "stagesAttempted": []
+    },
+    "gutenberg": {
+      "entry": "https://www.gutenberg.org/",
+      "plannedStages": 8,
+      "verifiedStages": 1,
+      "status": "low_confidence",
+      "attribution": "upstream_http",
+      "observation": "Search passed; selected book detail returned 504 Gateway Time-out; low-confidence stop.",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 2,
+        "apiRequests": 9,
+        "apiResponses": 9,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": false,
+        "decisions": 9,
+        "executedActions": 3,
+        "reportsSelected": 0,
+        "filterChanges": 4,
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 1,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 5188,
+        "elapsedMs": 12305,
+        "internalContinuations": 0,
+        "handoffs": {
+          "low_confidence": 1
+        }
+      },
+      "stagesAttempted": [
+        {
+          "id": "pg-search",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 13, Title: \"Books: Frankenstein - Project Gutenberg\", URL: \"https://www.gutenberg.org/ebooks/search/?query=Frankenstein\"."
+        },
+        {
+          "id": "pg-bibliography",
+          "status": "low_confidence",
+          "handoff": "low_confidence",
+          "stateHeader": "Browser tab: 13, Title: \"gutenberg.org/ebooks/84\", URL: \"https://www.gutenberg.org/ebooks/84\"."
+        }
+      ]
+    },
+    "pypi": {
+      "entry": "https://pypi.org/project/requests/",
+      "plannedStages": 7,
+      "verifiedStages": 1,
+      "status": "host_required",
+      "attribution": "backend_coverage",
+      "observation": "Overview passed; DOM backend marks tab controls unavailable; HOST at Release history.",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 2,
+        "apiRequests": 5,
+        "apiResponses": 5,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": false,
+        "decisions": 5,
+        "executedActions": 0,
+        "reportsSelected": 0,
+        "filterChanges": 3,
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 1,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 4232,
+        "elapsedMs": 4510,
+        "internalContinuations": 0,
+        "handoffs": {
+          "host": 1
+        }
+      },
+      "stagesAttempted": [
+        {
+          "id": "pypi-overview",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 14, Title: \"requests · PyPI\", URL: \"https://pypi.org/project/requests/\"."
+        },
+        {
+          "id": "pypi-history",
+          "status": "host_required",
+          "handoff": "host",
+          "stateHeader": "Browser tab: 14, Title: \"requests · PyPI\", URL: \"https://pypi.org/project/requests/\"."
+        }
+      ]
+    },
+    "govuk": {
+      "entry": "https://www.gov.uk/",
+      "plannedStages": 8,
+      "verifiedStages": 2,
+      "status": "verification_rejected",
+      "attribution": "verification_and_task_navigation",
+      "observation": "Cookie choice and overview passed; renewal destination not reached; all three premature VERIFY attempts rejected. Current overview has no direct Renew an adult passport link.",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 5,
+        "apiRequests": 11,
+        "apiResponses": 11,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": false,
+        "decisions": 11,
+        "executedActions": 2,
+        "reportsSelected": 0,
+        "filterChanges": 4,
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 2,
+        "verificationRejected": 3,
+        "failedDecisions": 0,
+        "apiMs": 5637,
+        "elapsedMs": 6832,
+        "internalContinuations": 0,
+        "handoffs": {
+          "verification_rejected": 3
+        }
+      },
+      "stagesAttempted": [
+        {
+          "id": "gov-cookies",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 15, Title: \"Welcome to GOV.UK\", URL: \"https://www.gov.uk/\"."
+        },
+        {
+          "id": "gov-overview",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 15, Title: \"Apply online for a UK passport - GOV.UK\", URL: \"https://www.gov.uk/apply-renew-passport\"."
+        },
+        {
+          "id": "gov-renew",
+          "status": "verification_rejected",
+          "handoff": null,
+          "stateHeader": "Browser tab: 15, Title: \"Apply online for a UK passport - GOV.UK\", URL: \"https://www.gov.uk/apply-renew-passport\"."
+        }
+      ]
+    },
+    "met": {
+      "entry": "https://www.metmuseum.org/art/collection",
+      "plannedStages": 8,
+      "verifiedStages": 1,
+      "status": "action_error",
+      "attribution": "observation_contract",
+      "observation": "Search passed; unnamed link serialized as link (unavailable), URL: ... was parsed as enabled with name (unavailable). Jev selected it at 0.86; adapter rejected it before click. Named target also remained offered.",
+      "metrics": {
+        "backend": "codex-sidebar",
+        "runs": 2,
+        "apiRequests": 5,
+        "apiResponses": 5,
+        "apiSuccessRate": 1,
+        "browserTaskVerified": false,
+        "decisions": 5,
+        "executedActions": 1,
+        "reportsSelected": 0,
+        "filterChanges": 2,
+        "hostActions": 0,
+        "hostActionCoverage": "Only wrapped or explicitly recorded actions; direct tab calls are not observed",
+        "verificationAccepted": 1,
+        "verificationRejected": 0,
+        "failedDecisions": 0,
+        "apiMs": 2792,
+        "elapsedMs": 4669,
+        "internalContinuations": 0,
+        "handoffs": {
+          "action_error": 1
+        }
+      },
+      "stagesAttempted": [
+        {
+          "id": "met-search",
+          "status": "verified",
+          "handoff": null,
+          "stateHeader": "Browser tab: 16, Title: \"Results for \\\"\\\"van gogh\\\"\\\" - The Metropolitan Museum of Art\", URL: \"https://www.metmuseum.org/zh/art/collection/search?department=European+Paintings&q=%22van+gogh%22&searchField=ArtistCulture%20\"."
+        },
+        {
+          "id": "met-wheat",
+          "status": "action_error",
+          "handoff": "action_error",
+          "error": "Browser action failed; inspect the page before retrying",
+          "stateHeader": "Browser tab: 16, Title: \"Results for \\\"\\\"van gogh\\\"\\\" - The Metropolitan Museum of Art\", URL: \"https://www.metmuseum.org/zh/art/collection/search?department=European+Paintings&q=%22van+gogh%22&searchField=ArtistCulture%20\"."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Initial entry UI was inspected before freezing the task specification.",
+    "All algorithm, executor and recipe hashes stayed unchanged during execution.",
+    "All failures retained; no case replacement, backend fallback or host UI recovery.",
+    "Only five stages passed; the other 34 planned stages are not counted as passed.",
+    "This is a single small fixed DOM-backend evaluation, not an estimate of arbitrary-site success probability.",
+    "One synthetic API preflight, initial navigation and read-only diagnostics excluded from action/request totals.",
+    "Raw traces, full observations and screenshots are private and outside Git."
+  ]
+}

@@ -1,0 +1,1851 @@
+{
+  "version": "five-round-real-sites-v1",
+  "date": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "kind": "development-regression-not-holdout",
+  "backend": "codex-sidebar-dom-locators",
+  "provider": "typesafe",
+  "model": "jev-1.14.0",
+  "minConfidence": 0.65,
+  "parallelTasks": 5,
+  "originalSpecificationSHA256": "5e8267b6095080fef57be2a1f452cd74efeee281c351cad722c9df70434bd351",
+  "currentSpecificationSHA256": "02aae518b49373964d16cab3ea677f1e60e9688e80d76a1b1e5a5ba7db11e417",
+  "protocol": {
+    "stagesPerTask": 6,
+    "rounds": 5,
+    "checkpointMs": 25000,
+    "maxStageSteps": 45,
+    "maxStageMs": 180000,
+    "verification": "fresh-full-evidence-predicate-stability",
+    "autonomy": "ordered host-defined stages, Jev-selected actions, active CUA checkpoints required",
+    "setupNavigationsExcluded": 25,
+    "manualDiagnosticFillsExcluded": 1,
+    "authenticationRequired": false
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "status": "complete",
+      "artifactDir": "/private/tmp/jev-five-rounds-r1",
+      "startedAt": "2026-11-10T11:10:58.123Z",
+      "finishedAt": "2026-11-10T11:12:27.519Z",
+      "sourceHashes": {
+        "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+        "skills/browser-use-with-jev/sidebar-observation.mjs": "a1ea25f89676e3db1075504b6f2ff7e5cf1f56c8ab5f2bf9d097824c75aa878a",
+        "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+        "skills/browser-use-with-jev/sidebar-client.mjs": "57ec89b263b864bc8af8ede16142a226381e10b9efc0a76440334447db1c3d8a",
+        "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+        "skills/browser-use-with-jev/sidebar-filter.mjs": "df075ec1f7fa326c1564e6ac58762667d0e842828cdc3ce4f69e406b0ad29284",
+        "skills/browser-use-with-jev/sidebar.mjs": "bbb8bd4d33c8e8ec5addd11f8e2df7c733c455fc073aad103f8826510bf4dc0a",
+        "skills/browser-use-with-jev/sidebar-dom.mjs": "cf9801cdd0f7b43e4d609f2f49f5af41324eeb65b7486635a508814c5709d17e",
+        "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+        "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+        "skills/browser-use-with-jev/sidebar-environment.mjs": "877205b50b7f64e460df460683d79451bee11e3e8bb43605603ec61d88f6c907",
+        "examples/five-round-goals.mjs": "5e8267b6095080fef57be2a1f452cd74efeee281c351cad722c9df70434bd351",
+        "examples/parallel-site-suite.mjs": "8d8e66c44b427045f62a2350e89563f9cbaf395123a2bd4aa79d1247da81e7aa"
+      },
+      "cases": [
+        {
+          "id": "python-paths-v1",
+          "entry": "https://docs.python.org/3/",
+          "status": "host_required",
+          "verifiedStages": 0,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "py-search",
+              "status": "host_required",
+              "handoff": "host"
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 10,
+          "apiResponses": 10,
+          "decisions": 10,
+          "executedActions": 2,
+          "apiMs": 5063,
+          "verificationAccepted": 0,
+          "verificationRejected": 0,
+          "filterChanges": 7,
+          "handoff": "host",
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 13,
+            "clicks": 2,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:10:58.918Z",
+          "finishedAt": "2026-11-10T11:11:11.976Z"
+        },
+        {
+          "id": "mdn-promises-v1",
+          "entry": "https://developer.mozilla.org/en-US/",
+          "status": "low_confidence",
+          "verifiedStages": 0,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "mdn-search",
+              "status": "low_confidence",
+              "handoff": "low_confidence"
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 7,
+          "apiResponses": 7,
+          "decisions": 7,
+          "executedActions": 2,
+          "apiMs": 5992,
+          "verificationAccepted": 0,
+          "verificationRejected": 0,
+          "filterChanges": 4,
+          "handoff": "low_confidence",
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 10,
+            "clicks": 1,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:10:58.889Z",
+          "finishedAt": "2026-11-10T11:11:11.783Z"
+        },
+        {
+          "id": "gutenberg-austen-v1",
+          "entry": "https://www.gutenberg.org/",
+          "status": "host_required",
+          "verifiedStages": 1,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "pg-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-book",
+              "status": "host_required",
+              "handoff": "host"
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 7,
+          "apiResponses": 7,
+          "decisions": 7,
+          "executedActions": 2,
+          "apiMs": 7024,
+          "verificationAccepted": 1,
+          "verificationRejected": 0,
+          "filterChanges": 3,
+          "handoff": "host",
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 13,
+            "clicks": 1,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:10:58.845Z",
+          "finishedAt": "2026-11-10T11:11:18.712Z"
+        },
+        {
+          "id": "wai-images-v1",
+          "entry": "https://www.w3.org/WAI/tutorials/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "wai-images",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-decorative",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-back-decorative",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-functional",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-back-functional",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-tree",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 16,
+          "apiResponses": 16,
+          "decisions": 16,
+          "executedActions": 6,
+          "apiMs": 13704,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 4,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 40,
+            "clicks": 4,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:11:00.077Z",
+          "finishedAt": "2026-11-10T11:12:27.519Z"
+        },
+        {
+          "id": "hn-discussions-v1",
+          "entry": "https://news.ycombinator.com/",
+          "status": "low_confidence",
+          "verifiedStages": 3,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "hn-ask",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-discussion-1",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-back-first",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-more",
+              "status": "low_confidence",
+              "handoff": "low_confidence"
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 18,
+          "apiResponses": 18,
+          "decisions": 18,
+          "executedActions": 6,
+          "apiMs": 13236,
+          "verificationAccepted": 3,
+          "verificationRejected": 0,
+          "filterChanges": 8,
+          "handoff": "low_confidence",
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 35,
+            "clicks": 4,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:10:59.967Z",
+          "finishedAt": "2026-11-10T11:12:13.751Z"
+        }
+      ],
+      "summary": {
+        "tasks": 1,
+        "stages": 10,
+        "requests": 58,
+        "actions": 18
+      }
+    },
+    {
+      "round": 2,
+      "status": "complete",
+      "artifactDir": "/private/tmp/jev-five-rounds-r2",
+      "startedAt": "2026-11-10T11:14:02.684Z",
+      "finishedAt": "2026-11-10T11:16:07.166Z",
+      "sourceHashes": {
+        "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+        "skills/browser-use-with-jev/sidebar-client.mjs": "57ec89b263b864bc8af8ede16142a226381e10b9efc0a76440334447db1c3d8a",
+        "skills/browser-use-with-jev/sidebar-dom.mjs": "cf9801cdd0f7b43e4d609f2f49f5af41324eeb65b7486635a508814c5709d17e",
+        "skills/browser-use-with-jev/sidebar-environment.mjs": "877205b50b7f64e460df460683d79451bee11e3e8bb43605603ec61d88f6c907",
+        "skills/browser-use-with-jev/sidebar-filter.mjs": "30970542c27ae472722c5f5d643e8a94e5a43ff43f7a698f39febe0a08b64b43",
+        "skills/browser-use-with-jev/sidebar-observation.mjs": "829cf55bdd0ea617e41bbc85fab3b5afa1f4b02ef8b65a1eca3885be7c686dd3",
+        "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+        "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+        "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+        "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+        "skills/browser-use-with-jev/sidebar.mjs": "bbb8bd4d33c8e8ec5addd11f8e2df7c733c455fc073aad103f8826510bf4dc0a",
+        "examples/five-round-goals-v1.mjs": "5e8267b6095080fef57be2a1f452cd74efeee281c351cad722c9df70434bd351",
+        "examples/five-round-goals.mjs": "1485b5e0743d67fbb6c1360a056615185f607797c71c19e6c76551bf363123f2",
+        "examples/flight-goal.mjs": "388e209a521a45f84f0a155ca3919b9f8c1b16c87bb0c52dc2bce3b09c8fced1",
+        "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b",
+        "examples/holdout-v2-goals.mjs": "9a31def65a674e39138121b3e6f47efdbfa1c36f752ec644ba285de71df69cb3",
+        "examples/holdout-v3-goals.mjs": "7ca01a4eda3063cb0d5a9f8ebbf39f07559965e69da9e788d924e9cf2d1e1ce6",
+        "examples/parallel-site-suite.mjs": "8d8e66c44b427045f62a2350e89563f9cbaf395123a2bd4aa79d1247da81e7aa",
+        "examples/public-site-goals.mjs": "a17c756bb2c64ae4e0a498321afdfaeaefaf9f6987723d05324174a64664a112",
+        "examples/site-regression-catalog.mjs": "aac02e6a285be4370f84a5cd8fb6237de5193fcb51377b2f930ce87b20945c83",
+        "examples/site-regression.mjs": "71c3bb08c20a3c6146a389e18e03949707b6873a5df3dbcf6ee759040e4e2e1a",
+        "examples/site-suite-runner.mjs": "220fc88fda6386ab52719c2f56936922e008b0947aab7f0ac88c0b1ab65fae2b",
+        "examples/site-suite.mjs": "5f6c14ed04deb3a4b92e5c6c823ba613bfceb7a23ce1703e903ebbeec6564d91"
+      },
+      "cases": [
+        {
+          "id": "python-paths-v1",
+          "entry": "https://docs.python.org/3/",
+          "status": "low_confidence",
+          "verifiedStages": 0,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "py-search",
+              "status": "low_confidence",
+              "handoff": "low_confidence"
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 4,
+          "apiResponses": 4,
+          "decisions": 4,
+          "executedActions": 0,
+          "apiMs": 2397,
+          "verificationAccepted": 0,
+          "verificationRejected": 0,
+          "filterChanges": 3,
+          "handoff": "low_confidence",
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 5,
+            "clicks": 0,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:14:09.401Z",
+          "finishedAt": "2026-11-10T11:14:17.163Z"
+        },
+        {
+          "id": "mdn-promises-v1",
+          "entry": "https://developer.mozilla.org/en-US/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "mdn-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-settled",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-back-settled",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-any",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-aggregate",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-back-error",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 19,
+          "apiResponses": 19,
+          "decisions": 19,
+          "executedActions": 8,
+          "apiMs": 20816,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 45,
+            "clicks": 5,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:14:09.351Z",
+          "finishedAt": "2026-11-10T11:16:05.496Z"
+        },
+        {
+          "id": "gutenberg-austen-v1",
+          "entry": "https://www.gutenberg.org/",
+          "status": "error",
+          "verifiedStages": 5,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "pg-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-book",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-author",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-back-author",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-read",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 15,
+          "apiResponses": 15,
+          "decisions": 15,
+          "executedActions": 6,
+          "apiMs": 14267,
+          "verificationAccepted": 5,
+          "verificationRejected": 0,
+          "filterChanges": 4,
+          "handoff": null,
+          "error": "suite_error",
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 37,
+            "clicks": 4,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:14:11.327Z",
+          "finishedAt": "2026-11-10T11:16:02.904Z"
+        },
+        {
+          "id": "wai-images-v1",
+          "entry": "https://www.w3.org/WAI/tutorials/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "wai-images",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-decorative",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-back-decorative",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-functional",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-back-functional",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-tree",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 17,
+          "apiResponses": 17,
+          "decisions": 17,
+          "executedActions": 6,
+          "apiMs": 18405,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 41,
+            "clicks": 4,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:14:10.645Z",
+          "finishedAt": "2026-11-10T11:16:07.165Z"
+        },
+        {
+          "id": "hn-discussions-v2",
+          "entry": "https://news.ycombinator.com/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "hn-ask",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-discussion-1",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-back-first",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-more",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-discussion-2",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-back-second",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 17,
+          "apiResponses": 17,
+          "decisions": 17,
+          "executedActions": 6,
+          "apiMs": 14547,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 43,
+            "clicks": 4,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:14:10.165Z",
+          "finishedAt": "2026-11-10T11:16:05.155Z"
+        }
+      ],
+      "summary": {
+        "tasks": 3,
+        "stages": 23,
+        "requests": 72,
+        "actions": 26
+      }
+    },
+    {
+      "round": 3,
+      "status": "complete",
+      "artifactDir": "/private/tmp/jev-five-rounds-r3",
+      "startedAt": "2026-11-10T11:17:35.932Z",
+      "finishedAt": "2026-11-10T11:20:05.472Z",
+      "sourceHashes": {
+        "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+        "skills/browser-use-with-jev/sidebar-client.mjs": "57ec89b263b864bc8af8ede16142a226381e10b9efc0a76440334447db1c3d8a",
+        "skills/browser-use-with-jev/sidebar-dom.mjs": "a489456613ee06769e7725583a510c129eaa4eeff50d6ba93d3d935e92ec67da",
+        "skills/browser-use-with-jev/sidebar-environment.mjs": "877205b50b7f64e460df460683d79451bee11e3e8bb43605603ec61d88f6c907",
+        "skills/browser-use-with-jev/sidebar-filter.mjs": "30970542c27ae472722c5f5d643e8a94e5a43ff43f7a698f39febe0a08b64b43",
+        "skills/browser-use-with-jev/sidebar-observation.mjs": "bccf7c7832b3d80a4ed43e27f1eee4125d5484cfb0d10058b35cde9ce44f2810",
+        "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+        "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+        "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+        "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+        "skills/browser-use-with-jev/sidebar.mjs": "bbb8bd4d33c8e8ec5addd11f8e2df7c733c455fc073aad103f8826510bf4dc0a",
+        "examples/five-round-goals-v1.mjs": "5e8267b6095080fef57be2a1f452cd74efeee281c351cad722c9df70434bd351",
+        "examples/five-round-goals.mjs": "090470c048bdbc10d2562d7cc12212de69ccfcb2f70783e4817167c829cdbbb8",
+        "examples/flight-goal.mjs": "388e209a521a45f84f0a155ca3919b9f8c1b16c87bb0c52dc2bce3b09c8fced1",
+        "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b",
+        "examples/holdout-v2-goals.mjs": "9a31def65a674e39138121b3e6f47efdbfa1c36f752ec644ba285de71df69cb3",
+        "examples/holdout-v3-goals.mjs": "7ca01a4eda3063cb0d5a9f8ebbf39f07559965e69da9e788d924e9cf2d1e1ce6",
+        "examples/parallel-site-suite.mjs": "0182f59b98d6546d6f5a5ce4f95a8fc9625444fde7f929a916f916bc2058e6c7",
+        "examples/public-site-goals.mjs": "a17c756bb2c64ae4e0a498321afdfaeaefaf9f6987723d05324174a64664a112",
+        "examples/site-regression-catalog.mjs": "aac02e6a285be4370f84a5cd8fb6237de5193fcb51377b2f930ce87b20945c83",
+        "examples/site-regression.mjs": "71c3bb08c20a3c6146a389e18e03949707b6873a5df3dbcf6ee759040e4e2e1a",
+        "examples/site-suite-runner.mjs": "220fc88fda6386ab52719c2f56936922e008b0947aab7f0ac88c0b1ab65fae2b",
+        "examples/site-suite.mjs": "5f6c14ed04deb3a4b92e5c6c823ba613bfceb7a23ce1703e903ebbeec6564d91"
+      },
+      "cases": [
+        {
+          "id": "python-paths-v1",
+          "entry": "https://docs.python.org/3/",
+          "status": "low_confidence",
+          "verifiedStages": 0,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "py-search",
+              "status": "low_confidence",
+              "handoff": "low_confidence"
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 10,
+          "apiResponses": 10,
+          "decisions": 10,
+          "executedActions": 3,
+          "apiMs": 4993,
+          "verificationAccepted": 0,
+          "verificationRejected": 0,
+          "filterChanges": 6,
+          "handoff": "low_confidence",
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 15,
+            "clicks": 2,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:17:37.031Z",
+          "finishedAt": "2026-11-10T11:17:47.420Z"
+        },
+        {
+          "id": "mdn-promises-v1",
+          "entry": "https://developer.mozilla.org/en-US/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "mdn-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-settled",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-back-settled",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-any",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-aggregate",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-back-error",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 19,
+          "apiResponses": 19,
+          "decisions": 19,
+          "executedActions": 8,
+          "apiMs": 18783,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 45,
+            "clicks": 5,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:17:36.727Z",
+          "finishedAt": "2026-11-10T11:20:04.421Z"
+        },
+        {
+          "id": "gutenberg-austen-v1",
+          "entry": "https://www.gutenberg.org/",
+          "status": "action_error",
+          "verifiedStages": 0,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "pg-search",
+              "status": "action_error",
+              "handoff": "action_error"
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 2,
+          "apiResponses": 2,
+          "decisions": 2,
+          "executedActions": 1,
+          "apiMs": 2546,
+          "verificationAccepted": 0,
+          "verificationRejected": 0,
+          "filterChanges": 0,
+          "handoff": "action_error",
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 4,
+            "clicks": 0,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:17:36.734Z",
+          "finishedAt": "2026-11-10T11:17:44.155Z"
+        },
+        {
+          "id": "wai-images-v1",
+          "entry": "https://www.w3.org/WAI/tutorials/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "wai-images",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-decorative",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-back-decorative",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-functional",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-back-functional",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-tree",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 16,
+          "apiResponses": 16,
+          "decisions": 16,
+          "executedActions": 6,
+          "apiMs": 15541,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 4,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 40,
+            "clicks": 4,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:17:37.287Z",
+          "finishedAt": "2026-11-10T11:20:05.471Z"
+        },
+        {
+          "id": "hn-discussions-v2",
+          "entry": "https://news.ycombinator.com/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "hn-ask",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-discussion-1",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-back-first",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-more",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-discussion-2",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-back-second",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 17,
+          "apiResponses": 17,
+          "decisions": 17,
+          "executedActions": 6,
+          "apiMs": 13733,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 43,
+            "clicks": 4,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:17:37.849Z",
+          "finishedAt": "2026-11-10T11:20:04.110Z"
+        }
+      ],
+      "summary": {
+        "tasks": 3,
+        "stages": 18,
+        "requests": 64,
+        "actions": 24
+      }
+    },
+    {
+      "round": 4,
+      "status": "complete",
+      "artifactDir": "/private/tmp/jev-five-rounds-r4",
+      "startedAt": "2026-11-10T11:20:23.274Z",
+      "finishedAt": "2026-11-10T11:23:59.242Z",
+      "sourceHashes": {
+        "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+        "skills/browser-use-with-jev/sidebar-client.mjs": "57ec89b263b864bc8af8ede16142a226381e10b9efc0a76440334447db1c3d8a",
+        "skills/browser-use-with-jev/sidebar-dom.mjs": "a489456613ee06769e7725583a510c129eaa4eeff50d6ba93d3d935e92ec67da",
+        "skills/browser-use-with-jev/sidebar-environment.mjs": "877205b50b7f64e460df460683d79451bee11e3e8bb43605603ec61d88f6c907",
+        "skills/browser-use-with-jev/sidebar-filter.mjs": "30970542c27ae472722c5f5d643e8a94e5a43ff43f7a698f39febe0a08b64b43",
+        "skills/browser-use-with-jev/sidebar-observation.mjs": "f3cf5e36649b8be239b726a92abfb023a120a3dddc71f55e7c73620e6592ccbf",
+        "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+        "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+        "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+        "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+        "skills/browser-use-with-jev/sidebar.mjs": "bbb8bd4d33c8e8ec5addd11f8e2df7c733c455fc073aad103f8826510bf4dc0a",
+        "examples/five-round-goals-v1.mjs": "5e8267b6095080fef57be2a1f452cd74efeee281c351cad722c9df70434bd351",
+        "examples/five-round-goals.mjs": "090470c048bdbc10d2562d7cc12212de69ccfcb2f70783e4817167c829cdbbb8",
+        "examples/flight-goal.mjs": "388e209a521a45f84f0a155ca3919b9f8c1b16c87bb0c52dc2bce3b09c8fced1",
+        "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b",
+        "examples/holdout-v2-goals.mjs": "9a31def65a674e39138121b3e6f47efdbfa1c36f752ec644ba285de71df69cb3",
+        "examples/holdout-v3-goals.mjs": "7ca01a4eda3063cb0d5a9f8ebbf39f07559965e69da9e788d924e9cf2d1e1ce6",
+        "examples/parallel-site-suite.mjs": "4136d5259e5fc200746db4c2dfc765f34e72b6d3bea6d77ccbcb19fd83ae7e90",
+        "examples/public-site-goals.mjs": "a17c756bb2c64ae4e0a498321afdfaeaefaf9f6987723d05324174a64664a112",
+        "examples/site-regression-catalog.mjs": "aac02e6a285be4370f84a5cd8fb6237de5193fcb51377b2f930ce87b20945c83",
+        "examples/site-regression.mjs": "71c3bb08c20a3c6146a389e18e03949707b6873a5df3dbcf6ee759040e4e2e1a",
+        "examples/site-suite-runner.mjs": "220fc88fda6386ab52719c2f56936922e008b0947aab7f0ac88c0b1ab65fae2b",
+        "examples/site-suite.mjs": "5f6c14ed04deb3a4b92e5c6c823ba613bfceb7a23ce1703e903ebbeec6564d91"
+      },
+      "cases": [
+        {
+          "id": "python-paths-v1",
+          "entry": "https://docs.python.org/3/",
+          "status": "low_confidence",
+          "verifiedStages": 0,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "py-search",
+              "status": "low_confidence",
+              "handoff": "low_confidence"
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 10,
+          "apiResponses": 10,
+          "decisions": 10,
+          "executedActions": 3,
+          "apiMs": 5008,
+          "verificationAccepted": 0,
+          "verificationRejected": 0,
+          "filterChanges": 6,
+          "handoff": "low_confidence",
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 15,
+            "clicks": 2,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:20:26.813Z",
+          "finishedAt": "2026-11-10T11:20:39.619Z"
+        },
+        {
+          "id": "mdn-promises-v1",
+          "entry": "https://developer.mozilla.org/en-US/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "mdn-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-settled",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-back-settled",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-any",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-aggregate",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-back-error",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 19,
+          "apiResponses": 19,
+          "decisions": 19,
+          "executedActions": 8,
+          "apiMs": 21509,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 45,
+            "clicks": 5,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:20:23.999Z",
+          "finishedAt": "2026-11-10T11:23:57.422Z"
+        },
+        {
+          "id": "gutenberg-austen-v1",
+          "entry": "https://www.gutenberg.org/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "pg-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-book",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-author",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-back-author",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-read",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-chapter",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 18,
+          "apiResponses": 18,
+          "decisions": 18,
+          "executedActions": 7,
+          "apiMs": 19160,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 44,
+            "clicks": 5,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:20:29.505Z",
+          "finishedAt": "2026-11-10T11:23:59.242Z"
+        },
+        {
+          "id": "wai-images-v1",
+          "entry": "https://www.w3.org/WAI/tutorials/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "wai-images",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-decorative",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-back-decorative",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-functional",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-back-functional",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-tree",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 16,
+          "apiResponses": 16,
+          "decisions": 16,
+          "executedActions": 6,
+          "apiMs": 16626,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 4,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 40,
+            "clicks": 4,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:20:24.527Z",
+          "finishedAt": "2026-11-10T11:23:58.572Z"
+        },
+        {
+          "id": "hn-discussions-v2",
+          "entry": "https://news.ycombinator.com/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "hn-ask",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-discussion-1",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-back-first",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-more",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-discussion-2",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-back-second",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 17,
+          "apiResponses": 17,
+          "decisions": 17,
+          "executedActions": 6,
+          "apiMs": 17182,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 43,
+            "clicks": 4,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:20:24.387Z",
+          "finishedAt": "2026-11-10T11:23:57.114Z"
+        }
+      ],
+      "summary": {
+        "tasks": 4,
+        "stages": 24,
+        "requests": 80,
+        "actions": 30
+      }
+    },
+    {
+      "round": 5,
+      "status": "complete",
+      "artifactDir": "/private/tmp/jev-five-rounds-r5",
+      "startedAt": "2026-11-10T11:24:15.349Z",
+      "finishedAt": "2026-11-10T11:28:24.183Z",
+      "sourceHashes": {
+        "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+        "skills/browser-use-with-jev/sidebar-client.mjs": "57ec89b263b864bc8af8ede16142a226381e10b9efc0a76440334447db1c3d8a",
+        "skills/browser-use-with-jev/sidebar-dom.mjs": "3eaf24f1b398594b2b09f22c0d90204cea3533256b3f9b8bb4c47faadd4f7505",
+        "skills/browser-use-with-jev/sidebar-environment.mjs": "877205b50b7f64e460df460683d79451bee11e3e8bb43605603ec61d88f6c907",
+        "skills/browser-use-with-jev/sidebar-filter.mjs": "30970542c27ae472722c5f5d643e8a94e5a43ff43f7a698f39febe0a08b64b43",
+        "skills/browser-use-with-jev/sidebar-observation.mjs": "f3cf5e36649b8be239b726a92abfb023a120a3dddc71f55e7c73620e6592ccbf",
+        "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+        "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+        "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+        "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+        "skills/browser-use-with-jev/sidebar.mjs": "c6fe9881711cf00b4818b27ab5c11573f6d6a0ccb82dd1136042f0130f72fcce",
+        "examples/five-round-goals-v1.mjs": "5e8267b6095080fef57be2a1f452cd74efeee281c351cad722c9df70434bd351",
+        "examples/five-round-goals.mjs": "f29533434ae364068d9ab98066d6beef64863df02ed6d52e9a0c00e5e69d901d",
+        "examples/flight-goal.mjs": "388e209a521a45f84f0a155ca3919b9f8c1b16c87bb0c52dc2bce3b09c8fced1",
+        "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b",
+        "examples/holdout-v2-goals.mjs": "9a31def65a674e39138121b3e6f47efdbfa1c36f752ec644ba285de71df69cb3",
+        "examples/holdout-v3-goals.mjs": "7ca01a4eda3063cb0d5a9f8ebbf39f07559965e69da9e788d924e9cf2d1e1ce6",
+        "examples/parallel-site-suite.mjs": "4136d5259e5fc200746db4c2dfc765f34e72b6d3bea6d77ccbcb19fd83ae7e90",
+        "examples/public-site-goals.mjs": "a17c756bb2c64ae4e0a498321afdfaeaefaf9f6987723d05324174a64664a112",
+        "examples/site-regression-catalog.mjs": "aac02e6a285be4370f84a5cd8fb6237de5193fcb51377b2f930ce87b20945c83",
+        "examples/site-regression.mjs": "71c3bb08c20a3c6146a389e18e03949707b6873a5df3dbcf6ee759040e4e2e1a",
+        "examples/site-suite-runner.mjs": "220fc88fda6386ab52719c2f56936922e008b0947aab7f0ac88c0b1ab65fae2b",
+        "examples/site-suite.mjs": "5f6c14ed04deb3a4b92e5c6c823ba613bfceb7a23ce1703e903ebbeec6564d91"
+      },
+      "cases": [
+        {
+          "id": "python-paths-v1",
+          "entry": "https://docs.python.org/3/",
+          "status": "low_confidence",
+          "verifiedStages": 2,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "py-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-module",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-pathlike",
+              "status": "low_confidence",
+              "handoff": "low_confidence"
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 16,
+          "apiResponses": 16,
+          "decisions": 16,
+          "executedActions": 5,
+          "apiMs": 11391,
+          "verificationAccepted": 2,
+          "verificationRejected": 0,
+          "filterChanges": 8,
+          "handoff": "low_confidence",
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 29,
+            "clicks": 4,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:24:16.206Z",
+          "finishedAt": "2026-11-10T11:26:35.055Z"
+        },
+        {
+          "id": "mdn-promises-v1",
+          "entry": "https://developer.mozilla.org/en-US/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "mdn-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-settled",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-back-settled",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-any",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-aggregate",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "mdn-back-error",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 19,
+          "apiResponses": 19,
+          "decisions": 19,
+          "executedActions": 8,
+          "apiMs": 21522,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 45,
+            "clicks": 5,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:24:15.912Z",
+          "finishedAt": "2026-11-10T11:28:21.896Z"
+        },
+        {
+          "id": "gutenberg-austen-v1",
+          "entry": "https://www.gutenberg.org/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "pg-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-book",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-author",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-back-author",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-read",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "pg-chapter",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 18,
+          "apiResponses": 18,
+          "decisions": 18,
+          "executedActions": 7,
+          "apiMs": 18713,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 44,
+            "clicks": 5,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:24:15.899Z",
+          "finishedAt": "2026-11-10T11:28:23.692Z"
+        },
+        {
+          "id": "wai-images-v1",
+          "entry": "https://www.w3.org/WAI/tutorials/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "wai-images",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-decorative",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-back-decorative",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-functional",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-back-functional",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "wai-tree",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 17,
+          "apiResponses": 17,
+          "decisions": 17,
+          "executedActions": 6,
+          "apiMs": 19621,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 41,
+            "clicks": 4,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:24:16.498Z",
+          "finishedAt": "2026-11-10T11:28:24.183Z"
+        },
+        {
+          "id": "hn-discussions-v2",
+          "entry": "https://news.ycombinator.com/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "hn-ask",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-discussion-1",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-back-first",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-more",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-discussion-2",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "hn-back-second",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 17,
+          "apiResponses": 17,
+          "decisions": 17,
+          "executedActions": 6,
+          "apiMs": 17840,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 5,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 43,
+            "clicks": 4,
+            "inputs": 0,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:24:16.248Z",
+          "finishedAt": "2026-11-10T11:28:22.719Z"
+        }
+      ],
+      "summary": {
+        "tasks": 4,
+        "stages": 26,
+        "requests": 87,
+        "actions": 32
+      }
+    }
+  ],
+  "supplementaryRuns": [
+    {
+      "label": "completion-routing-fix-original-python-v1",
+      "countedInFiveRounds": false,
+      "status": "complete",
+      "artifactDir": "/private/tmp/jev-five-rounds-postfix-python",
+      "startedAt": "2026-11-10T11:28:32.184Z",
+      "finishedAt": "2026-11-10T11:31:05.038Z",
+      "sourceHashes": {
+        "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+        "skills/browser-use-with-jev/sidebar-client.mjs": "1d9e7776418ae355925763a768d29430b168e080307e9a10d0814c775bddcdb3",
+        "skills/browser-use-with-jev/sidebar-dom.mjs": "3eaf24f1b398594b2b09f22c0d90204cea3533256b3f9b8bb4c47faadd4f7505",
+        "skills/browser-use-with-jev/sidebar-environment.mjs": "877205b50b7f64e460df460683d79451bee11e3e8bb43605603ec61d88f6c907",
+        "skills/browser-use-with-jev/sidebar-filter.mjs": "30970542c27ae472722c5f5d643e8a94e5a43ff43f7a698f39febe0a08b64b43",
+        "skills/browser-use-with-jev/sidebar-observation.mjs": "f3cf5e36649b8be239b726a92abfb023a120a3dddc71f55e7c73620e6592ccbf",
+        "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+        "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+        "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+        "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+        "skills/browser-use-with-jev/sidebar.mjs": "c6fe9881711cf00b4818b27ab5c11573f6d6a0ccb82dd1136042f0130f72fcce",
+        "examples/five-round-goals-v1.mjs": "5e8267b6095080fef57be2a1f452cd74efeee281c351cad722c9df70434bd351",
+        "examples/five-round-goals.mjs": "f29533434ae364068d9ab98066d6beef64863df02ed6d52e9a0c00e5e69d901d",
+        "examples/flight-goal.mjs": "388e209a521a45f84f0a155ca3919b9f8c1b16c87bb0c52dc2bce3b09c8fced1",
+        "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b",
+        "examples/holdout-v2-goals.mjs": "9a31def65a674e39138121b3e6f47efdbfa1c36f752ec644ba285de71df69cb3",
+        "examples/holdout-v3-goals.mjs": "7ca01a4eda3063cb0d5a9f8ebbf39f07559965e69da9e788d924e9cf2d1e1ce6",
+        "examples/parallel-site-suite.mjs": "4136d5259e5fc200746db4c2dfc765f34e72b6d3bea6d77ccbcb19fd83ae7e90",
+        "examples/public-site-goals.mjs": "a17c756bb2c64ae4e0a498321afdfaeaefaf9f6987723d05324174a64664a112",
+        "examples/site-regression-catalog.mjs": "aac02e6a285be4370f84a5cd8fb6237de5193fcb51377b2f930ce87b20945c83",
+        "examples/site-regression.mjs": "71c3bb08c20a3c6146a389e18e03949707b6873a5df3dbcf6ee759040e4e2e1a",
+        "examples/site-suite-runner.mjs": "220fc88fda6386ab52719c2f56936922e008b0947aab7f0ac88c0b1ab65fae2b",
+        "examples/site-suite.mjs": "5f6c14ed04deb3a4b92e5c6c823ba613bfceb7a23ce1703e903ebbeec6564d91"
+      },
+      "cases": [
+        {
+          "id": "python-paths-v1",
+          "entry": "https://docs.python.org/3/",
+          "status": "low_confidence",
+          "verifiedStages": 4,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "py-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-module",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-pathlike",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-back-os",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-glossary",
+              "status": "low_confidence",
+              "handoff": "low_confidence"
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 21,
+          "apiResponses": 21,
+          "decisions": 21,
+          "executedActions": 6,
+          "apiMs": 14068,
+          "verificationAccepted": 4,
+          "verificationRejected": 0,
+          "filterChanges": 10,
+          "handoff": "low_confidence",
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 41,
+            "clicks": 4,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:28:32.804Z",
+          "finishedAt": "2026-11-10T11:31:05.038Z"
+        }
+      ],
+      "summary": {
+        "tasks": 0,
+        "stages": 4,
+        "requests": 21,
+        "actions": 6
+      }
+    },
+    {
+      "label": "reviewed-python-v2",
+      "countedInFiveRounds": false,
+      "status": "complete",
+      "artifactDir": "/private/tmp/jev-five-rounds-reviewed-python",
+      "startedAt": "2026-11-10T11:32:08.173Z",
+      "finishedAt": "2026-11-10T11:33:40.409Z",
+      "sourceHashes": {
+        "skills/browser-use-with-jev/sidebar-check.mjs": "fc9fbdfc6390765392658380babadde836badce152791aa377585de5ec2439d4",
+        "skills/browser-use-with-jev/sidebar-client.mjs": "1d9e7776418ae355925763a768d29430b168e080307e9a10d0814c775bddcdb3",
+        "skills/browser-use-with-jev/sidebar-dom.mjs": "3eaf24f1b398594b2b09f22c0d90204cea3533256b3f9b8bb4c47faadd4f7505",
+        "skills/browser-use-with-jev/sidebar-environment.mjs": "877205b50b7f64e460df460683d79451bee11e3e8bb43605603ec61d88f6c907",
+        "skills/browser-use-with-jev/sidebar-filter.mjs": "30970542c27ae472722c5f5d643e8a94e5a43ff43f7a698f39febe0a08b64b43",
+        "skills/browser-use-with-jev/sidebar-observation.mjs": "f3cf5e36649b8be239b726a92abfb023a120a3dddc71f55e7c73620e6592ccbf",
+        "skills/browser-use-with-jev/sidebar-select.mjs": "890da227e18866d149e8028181bf1cf562fd2cb5661afa3c90774fbf3128cf8d",
+        "skills/browser-use-with-jev/sidebar-table.mjs": "322573b4d01b9f673b7b305f1b68d6ba34dc77d59cb51edda6c0025be6027c90",
+        "skills/browser-use-with-jev/sidebar-transport.mjs": "6c3335621c4a519ffa30a4b946e8fde30fe7311ae11d16271cfa30cde50592f9",
+        "skills/browser-use-with-jev/sidebar-worker.mjs": "413daef715d8452a0d719e389b5141bca46531ad25c1e344ff638e306a8c0b2c",
+        "skills/browser-use-with-jev/sidebar.mjs": "c6fe9881711cf00b4818b27ab5c11573f6d6a0ccb82dd1136042f0130f72fcce",
+        "examples/five-round-goals-v1.mjs": "5e8267b6095080fef57be2a1f452cd74efeee281c351cad722c9df70434bd351",
+        "examples/five-round-goals.mjs": "02aae518b49373964d16cab3ea677f1e60e9688e80d76a1b1e5a5ba7db11e417",
+        "examples/flight-goal.mjs": "388e209a521a45f84f0a155ca3919b9f8c1b16c87bb0c52dc2bce3b09c8fced1",
+        "examples/holdout-site-goals.mjs": "0466b2df6779d6e24b5731cd17f82d2b12665507deafc9c143260829b095be0b",
+        "examples/holdout-v2-goals.mjs": "9a31def65a674e39138121b3e6f47efdbfa1c36f752ec644ba285de71df69cb3",
+        "examples/holdout-v3-goals.mjs": "7ca01a4eda3063cb0d5a9f8ebbf39f07559965e69da9e788d924e9cf2d1e1ce6",
+        "examples/parallel-site-suite.mjs": "4136d5259e5fc200746db4c2dfc765f34e72b6d3bea6d77ccbcb19fd83ae7e90",
+        "examples/public-site-goals.mjs": "a17c756bb2c64ae4e0a498321afdfaeaefaf9f6987723d05324174a64664a112",
+        "examples/site-regression-catalog.mjs": "aac02e6a285be4370f84a5cd8fb6237de5193fcb51377b2f930ce87b20945c83",
+        "examples/site-regression.mjs": "71c3bb08c20a3c6146a389e18e03949707b6873a5df3dbcf6ee759040e4e2e1a",
+        "examples/site-suite-runner.mjs": "220fc88fda6386ab52719c2f56936922e008b0947aab7f0ac88c0b1ab65fae2b",
+        "examples/site-suite.mjs": "5f6c14ed04deb3a4b92e5c6c823ba613bfceb7a23ce1703e903ebbeec6564d91"
+      },
+      "cases": [
+        {
+          "id": "python-paths-v2",
+          "entry": "https://docs.python.org/3/",
+          "status": "verified",
+          "verifiedStages": 6,
+          "expectedStages": 6,
+          "stages": [
+            {
+              "id": "py-search",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-module",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-pathlike",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-back-os",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-glossary",
+              "status": "verified",
+              "handoff": null
+            },
+            {
+              "id": "py-back-glossary",
+              "status": "verified",
+              "handoff": null
+            }
+          ],
+          "hostActions": 0,
+          "apiRequests": 20,
+          "apiResponses": 20,
+          "decisions": 20,
+          "executedActions": 7,
+          "apiMs": 13398,
+          "verificationAccepted": 6,
+          "verificationRejected": 0,
+          "filterChanges": 7,
+          "handoff": null,
+          "error": null,
+          "environment": {
+            "reloads": 0,
+            "recovered": 0,
+            "blocks": 0,
+            "events": []
+          },
+          "observer": {
+            "mode": "dom-locators",
+            "observations": 46,
+            "clicks": 4,
+            "inputs": 1,
+            "keys": 0
+          },
+          "startedAt": "2026-11-10T11:32:08.835Z",
+          "finishedAt": "2026-11-10T11:33:40.409Z"
+        }
+      ],
+      "summary": {
+        "tasks": 1,
+        "stages": 6,
+        "requests": 20,
+        "actions": 7
+      }
+    }
+  ]
+}
