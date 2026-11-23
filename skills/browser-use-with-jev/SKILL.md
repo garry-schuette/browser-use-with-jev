@@ -43,6 +43,16 @@ and local Node.js check, or `--mode standalone` for Python dependencies. This
 checks neither live CUA access nor model credentials. Sidebar mode needs CUA with
 module imports; local Node.js 22+ is used by the optional API worker and tests.
 It does not need Python Browser Use dependencies to operate.
+Standalone Jev routing also requires Node.js 22+ for the shared pure-data core.
+Its persistent stdio worker has no browser driver or model endpoint. Install the
+whole checkout; the CUA helper imports shared modules from `src/`.
+
+Both chains now use the same projection and routing code. Keep compatibility
+defaults unless the task requests otherwise: sidebar `filter: false`, Python
+`decision_profile='python-v1'`. For layered operation/target and evidence views use
+sidebar `filter: {level:'focused'}` or Python `decision_profile='hybrid-v1'`.
+Widening and paging are decisions about presentation, not browser mutations or
+permission. Python keeps its original upstream context in either profile.
 
 For standalone, install missing dependencies with `uv sync --locked` in the
 checkout. If copied without its checkout, locate/clone the project and use its

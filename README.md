@@ -47,8 +47,8 @@ decisions to Jev, with the current Codex conversation available as the host.
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | The actual execution dependency here: browser sessions, tools, history, and agent loop |
 | [wy-coliney/jev-browser-use](https://github.com/wy-coliney/jev-browser-use) | Community Skill whose CUA helper is adapted into our bundled sidebar backend |
 
-The Python backend implements its own routing and current-conversation bridge
-on top of Browser Use. The sidebar adapts the community helper under its MIT
+The backends share a JavaScript projection and routing core; the Python backend
+keeps its current-conversation bridge on top of Browser Use. The sidebar adapts the community helper under its MIT
 license. Neither related project is an installed runtime dependency. This is
 not the official Ultrafast Skill; published speed claims for other projects are
 not benchmarks for this one.
@@ -67,9 +67,10 @@ Python Browser Use. Neither exposes your Codex login as an API.
 
 Use a local Codex desktop project with shell access. Install Git,
 [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.11+, and a
-Chrome/Chromium browser supported by Browser Use for standalone mode. Sidebar
-mode needs Codex Computer Use and Node.js 22+ for local tests/the optional API
-worker; it does not need the Python runtime installed to operate. These workflows
+Chrome/Chromium browser supported by Browser Use for standalone mode. Node.js 22+
+is required for the Python shared-core worker, local tests and the optional API
+worker. Sidebar mode needs Codex Computer Use with module imports; it does not
+need the Python runtime installed to operate. These workflows
 have been exercised on macOS; other platforms have not been verified end to end.
 
 Run in a terminal, or ask Codex to run these commands:
@@ -147,8 +148,14 @@ enters it after Jev selects the field. `runCompact` supports a fresh, host-defin
 verification in the same CUA call and avoids returning the full trace on every
 handoff. `runPlan` can advance through at most eight host-verified stages in one
 call. Complex widgets, uploads and extraction stay with Codex. It does not
-inherit Python Browser Use's tool registry, memory compression or hierarchical
-candidate router. Oversized candidate pools/context hand back to Codex.
+inherit Python Browser Use's tool registry or memory compression. Both backends
+now use the same projection/routing implementation. The sidebar keeps its flat
+transport and supports layered views with `filter: {level: 'focused'}`; its default
+`filter: false` preserves the committed baseline. Python defaults to the exhaustive
+`decision_profile='python-v1'`; `decision_profile='hybrid-v1'` enables shared
+layered views before selection. Python retains its full upstream context in both
+profiles, so projection currently narrows its choice view rather than compressing
+Browser Use memory. See [shared-core implementation](docs/shared-core-implementation.md).
 
 The setup above can also be requested in plain language:
 

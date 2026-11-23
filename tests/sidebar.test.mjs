@@ -28,7 +28,7 @@ const task = { goal: 'Enable greeting and show it', allowedOrigins: ['https://ex
 function fakeTab(initial = state) {
   return { id: 'fixture-tab', state: initial, clicks: [], keys: [], marks: [], reads: 0,
     async getAXState() { this.reads++; return this.state; },
-    async click(index) { this.clicks.push(index); this.state += `\n${10 + this.clicks.length} text Result ${this.clicks.length}`; },
+    async click(index) { this.clicks.push(index); this.state += `\n${1000 + this.clicks.length} text Result ${this.clicks.length}`; },
     async setValue(index, value) { this.values ??= []; this.values.push([index, value]); this.state += `\n20 text Entered ${value}`; },
     async pressKey(key) { this.keys.push(key); },
     async scroll(...args) { this.scrollArgs = args; },

@@ -18,10 +18,23 @@ def inspect_installation(mode="standalone"):
         "conversation_bridge": (root / "src/browser_use_with_jev/bridge.py").is_file(),
     }
     versions = {}
+    node = shutil.which("node")
+    checks["node_22_or_newer"] = False
+    if node:
+        result = subprocess.run([node, "--version"], capture_output=True, text=True, timeout=15)
+        version = result.stdout.strip().removeprefix("v")
+        try:
+            checks["node_22_or_newer"] = result.returncode == 0 and int(version.split(".")[0]) >= 22
+        except ValueError:
+            pass
+        versions["node"] = version
+    checks["shared_core"] = (root / "src/browser_use_with_jev/shared_core/worker.mjs").is_file()
     if mode == "sidebar":
         skill = root / "skills/browser-use-with-jev"
         checks = {
             "checkout": checks["checkout"],
+            "shared_core": checks["shared_core"],
+            "node_22_or_newer": checks["node_22_or_newer"],
             **{
                 name: (skill / name).is_file()
                 for name in [
@@ -29,16 +42,10 @@ def inspect_installation(mode="standalone"):
                     "sidebar-client.mjs",
                     "sidebar-transport.mjs",
                     "sidebar-worker.mjs",
+                    "sidebar-filter.mjs",
                 ]
             },
         }
-        node = shutil.which("node")
-        checks["node_22_or_newer"] = False
-        if node:
-            result = subprocess.run([node, "--version"], capture_output=True, text=True, timeout=15)
-            version = result.stdout.strip().removeprefix("v")
-            checks["node_22_or_newer"] = result.returncode == 0 and int(version.split(".")[0]) >= 22
-            versions["node"] = version
         return {"checkout": str(root), "mode": mode, "checks": checks, "versions": versions}
     if checks["virtualenv"]:
         code = (
@@ -51,7 +58,7 @@ def inspect_installation(mode="standalone"):
         )
         checks["dependencies"] = result.returncode == 0
         if checks["dependencies"]:
-            versions = json.loads(result.stdout)
+            versions.update(json.loads(result.stdout))
     else:
         checks["dependencies"] = False
     return {"checkout": str(root), "checks": checks, "versions": versions}

@@ -55,9 +55,21 @@ Use it with normally approved network access to distinguish restricted-runtime
 DNS failures from provider failures before starting or resuming real work.
 Its request/response counts are diagnostics, separate from session metrics.
 
-Sidebar routing is flat (252 actions plus three handoffs), with a 40000-character
-complete-request budget. Large pools/context hand back without truncation. It does
-not reuse the Python tool registry, upstream memory, or hierarchical router.
+Both backends call `src/browser_use_with_jev/shared_core/prepare.mjs` for structured
+evidence projection and choice planning. CUA imports the pure JavaScript module;
+Python uses one persistent, bounded stdio data worker via `shared.py`. The worker
+does not call browsers, models, credentials or a network endpoint. The Node modules
+ship inside the Python wheel. No second Python routing algorithm remains.
+
+The sidebar preserves a flat transport (252 actions plus three handoffs) and a
+40000-character complete-request budget. `filter: false` preserves this branch's
+committed baseline; an explicit layered filter offers operation focus, widening
+and action/evidence paging instead of discarding candidates. Python's default
+`python-v1` retains exhaustive groups and speculative operation/target requests;
+`hybrid-v1` adds the shared layered views. Full upstream messages remain intact,
+including when the projected candidate/evidence view is narrower. Native action
+bindings, target rechecks, tool registries, memory and execution remain backend-owned.
+See [implementation and regression scope](shared-core-implementation.md).
 Session metrics/logs label their backend; API timing in queue mode includes local
 queue overhead. This backend's Node tests and real CUA verification are separate
 from the Python suite. See [sidebar verification](sidebar-verification.md).

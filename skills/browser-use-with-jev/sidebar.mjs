@@ -2,7 +2,10 @@
 // This module accepts an existing authorized tab; it never launches a browser.
 import { open } from 'node:fs/promises';
 import { isAbsolute } from 'node:path';
-import { decide, SidebarError } from './sidebar-client.mjs';
+import { randomUUID } from 'node:crypto';
+import { decide, buildDecisionRequest, SidebarError } from './sidebar-client.mjs';
+import { parseAXState as parseState, scopeAXState as decisionState, matchesAXSelector as matchesSelector,
+  filterDecision, validFilter } from './sidebar-filter.mjs';
 export { loadConfig } from './sidebar-client.mjs';
 
 const clickRoles = new Set(['button', 'link', 'checkbox', 'radiobutton', 'radio', 'menuitem', 'tab']);
@@ -36,45 +39,6 @@ function errorText(code) {
   return messages[code] ?? 'Jev stopped; inspect the session before resuming';
 }
 
-function nameOf(value) {
-  return value.replace(/,\s*(?:Value|ID|URL):[\s\S]*$/, '').trim();
-}
-
-function parseState(state) {
-  const entries = [], stack = [];
-  for (const [lineNumber, line] of state.split('\n').entries()) {
-    const match = line.trim().match(/^(\d+) (search text field|text field|text area|combo box|radio button|menu item|[\w]+)(?: \(([^)]*)\))?(?: (?:Description:\s*)?(.*))?$/);
-    if (!match) continue;
-    const indent = line.length - line.trimStart().length;
-    while (stack.length && stack.at(-1).indent >= indent) stack.pop();
-    const id = match[4]?.match(/(?:^|,\s*)ID: ([^,]*)/)?.[1]?.trim();
-    let name = nameOf(match[4] ?? '');
-    // Some live controls expose only changing metadata (for example
-    // `Value: 北京, ID: destinationInput`) instead of an accessible name.
-    // A stable AX id is a safer label than treating the current value as the
-    // name, and lets explicit controls remain addressable across value changes.
-    if (/^(?:Value|ID|URL|Help):(?:\s|$)/.test(name)) name = id ?? '';
-    const entry = {
-      index: Number(match[1]), role: match[2].replace(/^search /, '').replace(/\s/g, '').toLowerCase(),
-      name, id,
-      disabled: /disabled|unavailable/i.test(match[3] ?? '') || stack.some(item => item.disabled),
-      ancestors: stack.map(({ index, role, name, id }) => ({ index, role, name, id })), indent, lineNumber,
-    };
-    entries.push(entry); stack.push(entry);
-  }
-  return entries;
-}
-
-function decisionState(state, scope) {
-  if (!scope) return { state };
-  const found = parseState(state).filter(entry => matchesSelector(entry, scope));
-  if (found.length !== 1) return { error: found.length ? 'context_scope_ambiguous' : 'context_scope_not_found' };
-  const lines = state.split('\n'), entry = found[0];
-  let end = entry.lineNumber + 1;
-  while (end < lines.length && lines[end].length - lines[end].trimStart().length > entry.indent) end++;
-  return { state: [lines[0], ...lines.slice(entry.lineNumber, end)].join('\n') };
-}
-
 const normalizedRole = role => role.replace(/\s/g, '').toLowerCase();
 function validSelector(selector) {
   return selector && typeof selector === 'object' &&
@@ -82,9 +46,6 @@ function validSelector(selector) {
     Object.entries(selector).every(([key, value]) =>
       key === 'index' ? Number.isInteger(value) && value >= 0 :
       ['name', 'role', 'id'].includes(key) && typeof value === 'string' && !!value.trim());
-}
-function matchesSelector(entry, selector) {
-  return Object.entries(selector).every(([key, value]) => entry[key] === (key === 'role' ? normalizedRole(value) : value));
 }
 function validCondition(condition) {
   return condition && typeof condition === 'object' &&
@@ -183,10 +144,10 @@ export function discoverActions(state, policy = {}, excluded = []) {
     const reason = entry.disabled ? 'disabled_target' : blockedName(entry.name, policy) ? 'reserved_target' :
       policy.allowNames?.length && !policy.allowNames.some(pattern => matches(entry.name, pattern)) ? 'outside_allow_names' :
       !clickRoles.has(entry.role) && !inputRoles.has(entry.role) ? 'unsupported_role' :
-      counts.get(key(entry)) !== 1 ? 'ambiguous_target' : null;
+      counts.get(key(entry)) !== 1 && !policy.disambiguate ? 'ambiguous_target' : null;
     if (reason) { if (relevant) excluded.push({ source: 'discovery', index: entry.index, role: entry.role, name: entry.name, reason }); continue; }
-    if (policy.click === true && clickRoles.has(entry.role)) controls.push({ op: 'click', name: entry.name });
-    if (policy.input === true && inputRoles.has(entry.role)) controls.push({ op: 'input', name: entry.name });
+    if (policy.click === true && clickRoles.has(entry.role)) controls.push({ op: 'click', name: entry.name, ...(policy.disambiguate ? { target: { index: entry.index } } : {}) });
+    if (policy.input === true && inputRoles.has(entry.role)) controls.push({ op: 'input', name: entry.name, ...(policy.disambiguate ? { target: { index: entry.index } } : {}) });
   }
   for (const direction of policy.scrollDirections ?? []) {
     controls.push({ op: 'scroll', direction, amount: policy.scrollAmount ?? 1,
@@ -210,7 +171,7 @@ function validateTask(options) {
   const { goal, controls = [], policy, allowedOrigins, maxSteps, maxMs, minConfidence,
     decisionTimeoutMs, maxDecisionRetries, maxContextChars, waitPollMs, ready, effectTimeoutMs, contextScope } = options;
   if ((ready !== undefined && !validCondition(ready)) || !Number.isFinite(effectTimeoutMs) || effectTimeoutMs < 1 || effectTimeoutMs > 10000 || typeof goal !== 'string' || !goal.trim() || !Array.isArray(controls) ||
-      (contextScope !== undefined && !validSelector(contextScope)) ||
+      (contextScope !== undefined && !validSelector(contextScope)) || !validFilter(options.filter) ||
       (!controls.length && !policy) || controls.some(control => !validateControl(control)) ||
       !Array.isArray(allowedOrigins) || !allowedOrigins.length || allowedOrigins.some(origin => {
         try { return !/^https?:/.test(origin) || new URL(origin).origin !== origin; } catch { return true; }
@@ -238,6 +199,9 @@ async function execute(tab, action) {
 
 // The host keeps the tab/session bindings across input and verification handoffs.
 export function createSession(tab, defaults = {}) {
+  const sharedSessionId = randomUUID();
+  const sharedFilterState = { key: null, cursor: null };
+  let viewTransitions = 0;
   let history = [];
   let runs = 0;
   let elapsedMs = 0;
@@ -284,7 +248,7 @@ export function createSession(tab, defaults = {}) {
       accepted: last.accepted, confidence: last.confidence, executed: last.executed };
   }
   function metrics() {
-    return { backend: 'codex-sidebar', runs,
+    return { backend: 'codex-sidebar', runs, viewTransitions,
       apiRequests: rounds.filter(item => item.requestSubmitted).length,
       apiResponses: rounds.filter(item => item.responseReceived).length,
       apiSuccessRate: rounds.some(item => item.requestSubmitted) ? rounds.filter(item => item.responseReceived).length / rounds.filter(item => item.requestSubmitted).length : null,
@@ -498,7 +462,7 @@ export function createSession(tab, defaults = {}) {
                 const previous = outcomes.at(-1);
                 if (previous && previous.run === runs) previous.internalContinuation = true;
               }
-              const before = metrics().executedActions;
+              const before = metrics().executedActions, beforeViews = viewTransitions;
               latest = await session.runCompact({ ...task,
                 ...(chunks ? { ready: undefined } : {}),
                 maxSteps: Math.min(task?.maxSteps ?? defaults.maxSteps ?? 12, remainingSteps),
@@ -506,7 +470,7 @@ export function createSession(tab, defaults = {}) {
                   remainingTotalMs, remainingWaitMs - 750) }, { verify, _token: token });
               chunks += 1;
               if (!['step_limit', 'budget'].includes(latest.handoff)) return complete(latest);
-              emptyChunks = metrics().executedActions === before ? emptyChunks + 1 : 0;
+              emptyChunks = metrics().executedActions === before && viewTransitions === beforeViews ? emptyChunks + 1 : 0;
               if (emptyChunks >= 3) {
                 lastStatus = 'no_progress'; pendingHandoff = 'runner_stalled';
                 handoffs.runner_stalled = (handoffs.runner_stalled ?? 0) + 1;
@@ -528,7 +492,7 @@ export function createSession(tab, defaults = {}) {
           operationToken && token !== operationToken) throw new SidebarError('session_busy', 'Sidebar session is already running');
       const options = { maxSteps: 12, maxMs: 45000, minConfidence: 0.65,
         decisionTimeoutMs: 20000, maxDecisionRetries: 1, maxContextChars: 40000,
-        waitPollMs: 750, effectTimeoutMs: 4000, controls: [], policy: {}, ...defaults, ...task };
+        waitPollMs: 750, effectTimeoutMs: 4000, filter: false, controls: [], policy: {}, ...defaults, ...task };
       validateTask(options);
       // The host can supply exact text without placing the literal in action
       // candidates or history. Subsequent page observations may show its value.
@@ -549,6 +513,7 @@ export function createSession(tab, defaults = {}) {
       let retries = 0;
       let waits = 0;
       let phase = 'observation';
+      let filterCursor = sharedFilterState.cursor;
       const finish = (status, handoff = null, details = {}) => {
         const autoContinue = !!activeRunner && ['step_limit', 'budget'].includes(handoff);
         lastStatus = status;
@@ -585,28 +550,57 @@ export function createSession(tab, defaults = {}) {
           phase = 'candidates';
           const seen = new Set();
           const excluded = [];
-          const actions = [...availableActions(state, publicControls, options.policy, excluded,
+          const allActions = [...availableActions(state, publicControls, options.policy, excluded,
             (action, control) => {
               if (valuesByControl.has(control)) inputValues.set(action, valuesByControl.get(control));
-            }), ...discoverActions(state, options.policy, excluded)]
+            }), ...discoverActions(state, { ...options.policy, ...(options.filter && options.filter.level !== 'off' ? { disambiguate: true } : {}) }, excluded)]
             .filter(action => {
               const key = JSON.stringify([action.op, action.index, action.target, action.direction, action.amount, action.key]);
               if (blockedTargets.has(actionKey(action))) { excluded.push({ control: action, reason: 'previous_action_blocked' }); return false; }
               if (seen.has(key)) return false;
               seen.add(key); return true;
             });
-          const round = { run: runs, step, stateSummary: { header: state.split('\n')[0], chars: state.length, nodes: parseState(state).length }, actions: clone(actions), excluded, requestAttempted: false, requestSubmitted: false, responseReceived: false };
-          rounds.push(round);
-          if (actions.length > 252) return finish('host_required', 'candidate_limit');
           const scoped = decisionState(state, options.contextScope);
           if (scoped.error) return finish('host_required', scoped.error);
-          round.decisionStateSummary = { chars: scoped.state.length, nodes: parseState(scoped.state).length };
+          const visible = new Set(parseState(scoped.state).map(node => node.index));
+          const permitted = allActions.filter(action => {
+            const targetIndex = action.index ?? (action.op === 'scroll' && Number.isInteger(action.target) ? action.target : undefined);
+            return targetIndex === undefined || visible.has(targetIndex);
+          });
+          const filterKey = JSON.stringify([options.goal, options.filter, scoped.state,
+            permitted.map(action => [action.op, action.index, action.target, action.description])]);
+          if (sharedFilterState.key !== filterKey || !filterCursor) {
+            filterCursor = { level: options.filter && options.filter?.level !== 'off' ? options.filter.level ?? 'focused' : 'off',
+              actionPage: 0, evidencePage: 0, operation: null, groupId: null };
+            sharedFilterState.key = filterKey; sharedFilterState.cursor = filterCursor;
+          }
+          let view, size = options.maxContextChars;
+          for (let attempt = 0; attempt < 5; attempt++) {
+            view = filterDecision({ state: scoped.state, actions: permitted, goal: options.goal,
+              level: filterCursor.level, page: filterCursor.actionPage, contextPage: filterCursor.evidencePage,
+              operation: filterCursor.operation, maxChars: size, maxRequestChars: options.maxContextChars, minConfidence: options.minConfidence, inputBindings: inputValues,
+              sessionId: sharedSessionId, runId: `${sharedSessionId}:${runs}`,
+              observationId: `${sharedSessionId}:${runs}:${step}`, remainingMs: remaining(), remainingActions: options.maxSteps - step });
+            if (view.error) break;
+            const chars = JSON.stringify(buildDecisionRequest({ ...options, state: view.state,
+              actions: view.actions, history: decisionHistory(), plan: view.plan })).length;
+            if (chars <= options.maxContextChars || filterCursor.level === 'off') break;
+            size = Math.min(size - 1, view.state.length - (chars - options.maxContextChars) - 256);
+            if (size < 256) { view = { error: 'context_limit' }; break; }
+          }
+          const actions = view.actions ?? [];
+          const round = { run: runs, step, stateSummary: { header: state.split('\n')[0], chars: state.length, nodes: parseState(state).length },
+            actions: clone(actions), excluded, filter: view.details, sharedPlan: view.plan,
+            requestAttempted: false, requestSubmitted: false, responseReceived: false };
+          rounds.push(round);
+          if (view.error) return finish('host_required', view.error);
+          round.decisionStateSummary = { chars: view.state.length, nodes: parseState(view.state).length };
           phase = 'decision';
           let decision;
           const decisionStarted = performance.now();
           try {
             round.requestAttempted = true;
-            decision = await decide({ ...options, state: scoped.state, actions,
+            decision = await decide({ ...options, state: view.state, actions, plan: view.plan, decisionBindings: view.decisionBindings,
               history: decisionHistory(),
               onRequest: () => { round.requestSubmitted = true; },
               onResponse: () => { round.responseReceived = true; },
@@ -634,9 +628,16 @@ export function createSession(tab, defaults = {}) {
           if (cancelled) return finish('cancelled', 'cancelled');
           if (remaining() <= 0) { record.reason = 'budget'; return finish('budget', 'budget'); }
           if (state !== before) { record.reason = 'stale_state'; continue; }
-          if (decision.choice === 'HOST') return finish('host_required', 'host');
+          const widen = () => {
+            if (options.filter?.autoFallback === false || !['focused', 'balanced'].includes(filterCursor.level)) return false;
+            filterCursor = { ...filterCursor, level: filterCursor.level === 'focused' ? 'balanced' : 'full', actionPage: 0, evidencePage: 0 };
+            sharedFilterState.cursor = filterCursor; viewTransitions++;
+            return true;
+          };
+          if (decision.choice === 'HOST') { if (widen()) continue; return finish('host_required', 'host'); }
           if (decision.choice === 'VERIFY') return finish('needs_verification', 'verify');
-          if (decision.confidence < options.minConfidence) return finish('low_confidence', 'low_confidence');
+          if (decision.confidence < options.minConfidence) { if (widen()) continue; return finish('low_confidence', 'low_confidence'); }
+          if (decision.action?.op === 'view') { filterCursor = { ...decision.action.cursor }; sharedFilterState.cursor = filterCursor; viewTransitions++; continue; }
           if (decision.choice === 'WAIT') {
             record.reason = 'wait';
             if (++waits >= 3) return finish('loading_timeout', 'loading_timeout');
@@ -658,6 +659,7 @@ export function createSession(tab, defaults = {}) {
             return finish('action_error', 'action_error', { error: 'Browser action failed; inspect the page before retrying' });
           }
           record.executed = true;
+          filterCursor.actionPage = 0; filterCursor.evidencePage = 0; filterCursor.operation = null;
           await observe();
           if (decision.action.expect) {
             const result = await waitForState(tab, { ...decision.action.expect, allowedOrigins: options.allowedOrigins,
